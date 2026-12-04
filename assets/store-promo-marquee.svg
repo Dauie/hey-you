@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560">
+  <title>Bedhead writes in a notebook on a heart-stamped postcard</title>
+  <rect width="1400" height="560" fill="#423451"/>
+  <g transform="rotate(3 700 280)">
+    <rect x="170" y="77" width="1064" height="415" rx="14" fill="#272032"/>
+    <rect x="165" y="70" width="1064" height="415" rx="14" fill="#d8b5df"/>
+  </g>
+  <g transform="translate(155 65) rotate(-3 545 214)">
+    <rect x="5" y="9" width="1090" height="428" rx="14" fill="#30203c"/>
+    <rect width="1090" height="428" rx="14" fill="#fcf6e9"/>
+    <image href="../src/bedhead-empty.svg" x="9" y="8" width="730" height="404"/>
+    <path d="M750 80v274" stroke="#e5d9cd" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(941 38)">
+      <rect width="92" height="99" rx="3" fill="#f5dce5" stroke="#fcf6e9" stroke-width="9" stroke-linecap="round" stroke-dasharray=".1 11.5"/>
+      <rect x="11" y="11" width="70" height="77" rx="2" fill="none" stroke="#bc7ea8" stroke-width="2"/>
+      <path d="M46 70S24 56 24 43c0-13 16-17 22-5 6-12 22-8 22 5 0 13-22 27-22 27Z" fill="#ab4965"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M800 233h208m-208 38h208m-208 38h128" stroke="#d8c6b8" stroke-width="4"/>
+      <path d="M857 104c19-11 34 11 53 0s32 6 46 1m-99 12c19-11 34 11 53 0s32 6 46 1" stroke="#a987a5" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

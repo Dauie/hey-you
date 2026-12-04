@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
+  <title>Bedhead holds a yellow note on a postcard</title>
+  <rect width="440" height="280" fill="#423451"/>
+  <g transform="rotate(-8 219 141)">
+    <rect x="61" y="32" width="313" height="220" rx="8" fill="#272032"/>
+    <rect x="59" y="27" width="313" height="220" rx="8" fill="#d8b5df"/>
+  </g>
+  <g transform="rotate(4 220 140)">
+    <rect x="68" y="33" width="307" height="218" rx="8" fill="#30203c"/>
+    <rect x="65" y="28" width="307" height="218" rx="8" fill="#fcf6e9"/>
+    <g transform="translate(310 46)">
+      <rect width="42" height="45" rx="2" fill="#f5dce5" stroke="#fcf6e9" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 5.7"/>
+      <rect x="5" y="5" width="32" height="35" rx="1" fill="none" stroke="#bc7ea8"/>
+      <path d="M21 31s-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11Z" fill="#ab4965"/>
+    </g>
+    <path d="M89 211h37m-37 7h24" fill="none" stroke="#d8c6b8" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <image href="../src/bedhead.svg" x="102" y="54" width="223" height="181"/>
+</svg>
