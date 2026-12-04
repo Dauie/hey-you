@@ -93,7 +93,7 @@ dialog::backdrop { background: #17212d88; }
 #calendar-titles .actions { gap: 4px 14px; }
 #calendar-titles .check { min-height: 24px; align-items: center; }
 #calendar-titles p { margin-top: 4px; font-size: 12px; }
-#calendar-titles #title-preview { color: var(--ink); overflow-wrap: anywhere; }
+#calendar-titles #title-preview { color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .calendar-controls #calendar-count { margin-inline-start: auto; color: var(--muted); font-size: 11px; }
 #calendar-list { max-height: min(208px, 38vh); overflow: auto; border: 1px solid var(--stroke); border-radius: 8px; background: var(--entry); }
 #calendar-list li:first-child { border-top: 0; }
