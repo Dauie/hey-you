@@ -118,8 +118,9 @@
         </div>
         <ul id="calendar-list"></ul>
       </section>
+      <p id="calendar-error" class="error" role="alert" hidden></p>
       <label class="check"><input id="details" type="checkbox"> Include reminder text in the export</label>
-      <div class="actions"><button value="cancel">Cancel</button><button id="calendar-download" class="primary" value="download">Download .ics</button></div>
+      <div class="actions"><button id="calendar-cancel" type="button">Cancel</button><button id="calendar-download" type="submit" class="primary">Download .ics</button></div>
     </form>
   </dialog>
   <script type="module" src="popup.js"></script>

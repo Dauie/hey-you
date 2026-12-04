@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   calendarEvent, calendarEvents, complete, dueAt, dueKey, editSchedule, itemKey, localDate, localTime,
-  nextBirthday, reminders, safePage, sameReminder, scheduledBirthday, shiftDays, validDate, validReminder,
+  nextBirthday, reminders, safePage, sameReminder, scheduledBirthday, scheduleTimeExists, shiftDays,
+  timeExists, unchangedSelection, validDate, validReminder,
 } from '../src/reminders.js';
 
 const birthday = {
@@ -85,6 +86,48 @@ test('A stale record does not match a changed or removed reminder', () => {
   assert.equal(sameReminder({ ...birthday, time: '09:00' }, birthday), false);
   assert.equal(sameReminder(undefined, birthday), false);
   assert.equal(sameReminder({ ...birthday, snoozeDate: '2027-01-04' }, birthday), false);
+});
+
+function useTimeZone(t, zone) {
+  const previous = process.env.TZ;
+  process.env.TZ = zone;
+  t.after(() => {
+    if (previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
+  });
+}
+
+test('New schedules reject clock gaps and accept the first occurrence of a repeated time', (t) => {
+  useTimeZone(t, 'America/New_York');
+  assert.equal(timeExists('2027-03-14', '02:30'), false);
+  assert.equal(timeExists('2027-03-14', '03:30'), true);
+  const gap = { ...birthday, lead: 0, date: '2027-03-14', time: '02:30' };
+  assert.equal(scheduleTimeExists(gap), false);
+  assert.equal(validReminder(gap), true, 'Existing reminders must remain readable');
+  assert.equal(scheduleTimeExists({ ...gap, date: '2027-03-21', lead: 7 }), false);
+  assert.equal(scheduleTimeExists({ ...gap, date: '2027-03-12', snoozeDate: gap.date }), false);
+  assert.equal(timeExists('2027-11-07', '01:30'), true);
+  assert.equal(dueAt({ ...gap, date: '2027-11-07', time: '01:30' }).toISOString(), '2027-11-07T05:30:00.000Z');
+});
+
+test('Calendar timestamps reject UTC years outside the supported range', (t) => {
+  useTimeZone(t, 'America/New_York');
+  const lastDay = { ...birthday, date: '9999-12-31', time: '23:30', lead: 0 };
+  assert.equal(validReminder(lastDay), true);
+  assert.throws(() => calendarEvents([birthday, lastDay]), RangeError);
+  for (const now of [new Date('+010000-01-01T00:00:00Z'), new Date('0000-12-31T23:59:00Z')]) {
+    assert.throws(() => calendarEvent(birthday, false, now), RangeError);
+  }
+  assert.match(calendarEvent(birthday, false, new Date('0001-01-01T00:00:00Z')), /DTSTAMP:00010101T000000Z/);
+});
+
+test('Calendar selection keeps only unchanged selected reminders', () => {
+  const edited = { ...birthday, id: 'edit' };
+  const removed = { ...birthday, id: 'remove' };
+  const unselected = { ...birthday, id: 'other' };
+  const selected = [removed, birthday, edited];
+  assert.deepEqual(unchangedSelection(selected, [unselected, { ...edited, time: '09:00' }, { ...birthday }]), [birthday]);
+  assert.deepEqual(unchangedSelection(selected, []), []);
 });
 
 test('Local day arithmetic crosses daylight saving changes', () => {

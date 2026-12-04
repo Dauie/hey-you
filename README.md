@@ -25,7 +25,8 @@ To make an optional donation, open [Ko-fi](https://ko-fi.com/marchingbear) from 
 
 ## How it works
 
-- Write what you want to do. Pick a date and time.
+- Write what you want to do. Pick a date and time. If the clock skips that time, choose another time. If the clock repeats it, Hey You uses the first occurrence.
+- When **Later** or an annual recurrence moves an existing reminder into a clock gap, Chrome moves that occurrence forward by the gap.
 - Select **Attach the current page** if you want to save a link with the reminder.
 - For a birthday, you can also set a yearly reminder one week early.
 - Bedhead perks up once when a reminder is due. The toolbar keeps a still icon and the due count. It does not repeat the motion for missed reminders.

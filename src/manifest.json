@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "120",
   "name": "Hey You",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Remember to ask how it went, call on a birthday, or keep a small promise.",
   "permissions": ["storage", "alarms", "notifications", "activeTab"],
   "background": { "service_worker": "background.js", "type": "module" },

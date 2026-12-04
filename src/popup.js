@@ -1,6 +1,7 @@
 import {
-  atLocal, calendarEvents, complete, dueAt, editSchedule, itemKey, localDate, reminders,
-  safePage, sameReminder, scheduledBirthday, sentKey, shiftDays, validDate, validReminder, validTime, withReminderLock,
+  calendarEvents, complete, dueAt, dueKey, editSchedule, itemKey, localDate, reminders,
+  safePage, sameReminder, scheduledBirthday, scheduleTimeExists, sentKey, shiftDays,
+  unchangedSelection, validDate, validReminder, validTime, withReminderLock,
 } from './reminders.js';
 import { normalizeTheme, THEMES, THEME_KEY } from './themes.js';
 import { motionEnabled, MOTION_KEY } from './toolbar.js';
@@ -26,6 +27,7 @@ const prep = $('#prep');
 let page = '';
 let editing;
 let calendarItems = [];
+let calendarPending;
 let renderVersion = 0;
 let dueTimer;
 let initialFocus = true;
@@ -43,14 +45,31 @@ function setScheduleExpanded(expanded) {
   scheduleToggle.setAttribute('aria-expanded', String(expanded));
 }
 
+function captureSchedules(original, type, dateValue, timeValue, today, addPrep) {
+  if (original) return [editSchedule(original, dateValue, timeValue, today)];
+  const birthday = type === 'birthday' ? dateValue.slice(5) : null;
+  const base = { kind: type, date: dateValue, time: timeValue, birthday, lead: 0 };
+  if (!birthday) return [base];
+  const schedules = [scheduledBirthday(base, today)];
+  if (addPrep) schedules.push(scheduledBirthday({ ...base, lead: 7 }, today));
+  return schedules;
+}
+
 function showSchedule() {
-  if (!validDate(date.value) || !validTime(time.value) || !Number.isFinite(+atLocal(date.value, time.value))) {
+  if (!validDate(date.value) || !validTime(time.value)) {
     scheduleToggle.textContent = 'Choose date and time';
     return;
   }
-  const scheduled = atLocal(date.value, time.value);
   const today = localDate();
-  const day = date.value === today ? 'Today' : date.value === shiftDays(today, 1) ? 'Tomorrow'
+  const schedules = captureSchedules(editing, kind(), date.value, time.value, today, prep.checked);
+  const [item] = schedules;
+  if ((!editing || dueKey(editing) !== dueKey(item)) && schedules.some((entry) => !scheduleTimeExists(entry))) {
+    scheduleToggle.textContent = 'Choose another time';
+    return;
+  }
+  const scheduled = dueAt(item);
+  const dayValue = localDate(scheduled);
+  const day = dayValue === today ? 'Today' : dayValue === shiftDays(today, 1) ? 'Tomorrow'
     : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(scheduled);
   const clock = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' }).format(scheduled);
   scheduleToggle.textContent = `${day} · ${clock}`;
@@ -77,14 +96,13 @@ function status(message) {
   $('#status').textContent = message;
 }
 
-class ReminderChanged extends Error {}
+class ReminderInputError extends Error {}
 
 function run(work) {
   void Promise.resolve().then(work).catch((error) => {
-    const message = error instanceof ReminderChanged
-      ? 'This reminder changed in another view. Open it again before you make changes.'
+    const message = error instanceof ReminderInputError ? error.message
       : error instanceof RangeError ? 'Choose a date within the supported range.' : 'That did not work. Try again.';
-    if (!(error instanceof ReminderChanged)) console.error(error);
+    if (!(error instanceof ReminderInputError)) console.error(error);
     const alert = $('#error');
     alert.textContent = message;
     alert.hidden = false;
@@ -97,7 +115,15 @@ async function saveItems(items, expected) {
   await withReminderLock(async () => {
     if (expected) {
       const key = itemKey(expected.id);
-      if (!sameReminder((await chrome.storage.local.get(key))[key], expected)) throw new ReminderChanged();
+      const stored = (await chrome.storage.local.get(key))[key];
+      if (!stored) {
+        throw new ReminderInputError(editing?.id === expected.id
+          ? 'Another view removed this reminder. Copy any text you need, then select Cancel changes.'
+          : 'Another view removed this reminder.');
+      }
+      if (!sameReminder(stored, expected)) {
+        throw new ReminderInputError('This reminder changed in another view. Open it again before you make changes.');
+      }
     }
     if (items.length) await chrome.storage.local.set(Object.fromEntries(items.map((item) => [itemKey(item.id), item])));
     else if (expected) await chrome.storage.local.remove([itemKey(expected.id), sentKey(expected.id)]);
@@ -345,6 +371,7 @@ async function render() {
 kindSelect.addEventListener('change', () => showKind(true));
 date.addEventListener('input', showSchedule);
 time.addEventListener('input', showSchedule);
+prep.addEventListener('change', showSchedule);
 scheduleToggle.addEventListener('click', () => {
   if (!scheduleFields.hidden && (!date.reportValidity() || !time.reportValidity())) return;
   setScheduleExpanded(scheduleFields.hidden);
@@ -378,15 +405,16 @@ form.addEventListener('submit', (event) => {
     try {
       if (!validDate(dateValue) || !validTime(timeValue)) throw new RangeError('Invalid reminder schedule');
       const today = localDate();
-      const birthday = isBirthday ? dateValue.slice(5) : null;
-      const base = { id: crypto.randomUUID(), kind: type, date: dateValue, time: timeValue, birthday, lead: 0 };
-      const item = original ? editSchedule(original, dateValue, timeValue, today)
-        : isBirthday ? scheduledBirthday(base, today) : base;
-      const birthdayText = item.lead ? `Plan for ${value}’s birthday` : `Wish ${value} a happy birthday`;
-      const items = [{ ...item, text: isBirthday ? birthdayText : value, name: isBirthday ? value : null, url }];
-      if (addPrep) {
-        items.push(scheduledBirthday({ ...items[0], id: crypto.randomUUID(), lead: 7, text: `Plan for ${value}’s birthday` }, today));
+      const schedules = captureSchedules(original, type, dateValue, timeValue, today, addPrep);
+      if ((!original || dueKey(original) !== dueKey(schedules[0])) && schedules.some((entry) => !scheduleTimeExists(entry))) {
+        setScheduleExpanded(true);
+        time.focus();
+        throw new ReminderInputError('The local clock skips this time on a reminder date. Choose another time.');
       }
+      const items = schedules.map((item) => ({
+        ...item, id: original?.id ?? crypto.randomUUID(), name: isBirthday ? value : null, url,
+        text: !isBirthday ? value : item.lead ? `Plan for ${value}’s birthday` : `Wish ${value} a happy birthday`,
+      }));
       await saveItems(items, original);
       if (editing === original) {
         reset();
@@ -408,11 +436,10 @@ function selectedCalendarItems() {
 function updateCalendarCount() {
   const count = selectedCalendarItems().length;
   $('#calendar-count').textContent = `${count} of ${calendarItems.length} selected`;
-  calendarDownload.disabled = count === 0;
+  calendarDownload.disabled = count === 0 || calendarPending === calendarItems;
 }
 
-function openCalendar(items, batch = false) {
-  if (!items.length || dialog.open) return;
+function fillCalendar(items, batch, checked = new Set()) {
   calendarItems = items;
   $('#calendar-title').textContent = batch ? 'Export calendar events' : 'Add to a calendar';
   $('#calendar-picker').hidden = !batch;
@@ -426,6 +453,7 @@ function openCalendar(items, batch = false) {
       const checkbox = element('input');
       checkbox.type = 'checkbox';
       checkbox.value = String(index);
+      checkbox.checked = checked.has(item.id);
       const info = element('span', item.text);
       const when = dueAt(item);
       const time = element('time', format.format(when));
@@ -438,9 +466,21 @@ function openCalendar(items, batch = false) {
   }
   $('#details').checked = false;
   updateCalendarCount();
-  dialog.returnValue = '';
-  dialog.showModal();
   calendarList.scrollTop = 0;
+}
+
+function openCalendar(items, batch = false) {
+  if (!items.length || dialog.open) return;
+  fillCalendar(items, batch);
+  $('#calendar-error').hidden = true;
+  dialog.showModal();
+}
+
+function calendarError(message) {
+  const alert = $('#calendar-error');
+  alert.textContent = message;
+  alert.hidden = false;
+  alert.scrollIntoView({ block: 'nearest' });
 }
 
 exportCalendar.addEventListener('click', () => run(async () => openCalendar((await loadReminders()).items, true)));
@@ -452,19 +492,65 @@ for (const [selector, checked] of [['#calendar-all', true], ['#calendar-clear', 
   });
 }
 
-dialog.addEventListener('close', () => {
-  const items = dialog.returnValue === 'download' ? selectedCalendarItems() : [];
-  calendarItems = [];
-  calendarList.replaceChildren();
-  if (!items.length) return;
-  const content = calendarEvents(items, $('#details').checked);
+function downloadCalendar(items, includeDetails) {
+  const content = calendarEvents(items, includeDetails);
   const url = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' }));
   const link = element('a');
   link.href = url;
   link.download = 'hey-you.ics';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  status(items.length === 1 ? 'Calendar event downloaded.' : `${items.length} calendar events downloaded.`);
+}
+
+$('#calendar-cancel').addEventListener('click', () => dialog.close());
+dialog.querySelector('form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const snapshot = calendarItems;
+  const selected = selectedCalendarItems();
+  const includeDetails = $('#details').checked;
+  if (!selected.length || calendarDownload.disabled) return;
+  calendarPending = snapshot;
+  updateCalendarCount();
+  function stillSelected() {
+    if (!dialog.open || snapshot !== calendarItems || $('#details').checked !== includeDetails) return false;
+    const checked = selectedCalendarItems();
+    return selected.length === checked.length && selected.every((item, i) => item === checked[i]);
+  }
+  try {
+    await withReminderLock(async () => {
+      if (!stillSelected()) return;
+      const current = reminders(await chrome.storage.local.get(selected.map((item) => itemKey(item.id))));
+      if (!stillSelected()) return;
+      const unchanged = unchangedSelection(selected, current);
+      if (unchanged.length !== selected.length) {
+        const choices = $('#calendar-picker').hidden ? current : (await loadReminders()).items;
+        if (!stillSelected()) return;
+        fillCalendar(choices, true, new Set(unchanged.map((item) => item.id)));
+        calendarError(choices.length ? 'The reminders changed. Review your selection before downloading.'
+          : 'No reminders remain to export. Select Cancel.');
+        return;
+      }
+      downloadCalendar(unchanged, includeDetails);
+      dialog.close();
+      status(unchanged.length === 1 ? 'Calendar event downloaded.' : `${unchanged.length} calendar events downloaded.`);
+    });
+  } catch (error) {
+    if (dialog.open && snapshot === calendarItems) {
+      calendarError(error instanceof RangeError
+        ? 'An event is outside the calendar date range. Change its date or leave it out of the export.'
+        : 'Could not download the calendar file. Try again.');
+    }
+    if (!(error instanceof RangeError)) console.error(error);
+  } finally {
+    if (calendarPending === snapshot) calendarPending = undefined;
+    if (dialog.open) updateCalendarCount();
+  }
+});
+
+dialog.addEventListener('close', () => {
+  if (dialog.open) return;
+  calendarItems = [];
+  calendarList.replaceChildren();
 });
 
 setupThemes();

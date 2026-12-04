@@ -49,8 +49,22 @@ export function nextBirthday(monthDay, today = localDate()) {
   return candidate >= today ? candidate : birthdayInYear(monthDay, year + 1);
 }
 
+function occurrenceDate(item) {
+  return item.lead ? shiftDays(item.date, -item.lead) : item.date;
+}
+
 export function dueAt(item) {
-  return atLocal(item.snoozeDate ?? shiftDays(item.date, -(item.lead ?? 0)), item.snoozeTime ?? item.time);
+  return atLocal(item.snoozeDate ?? occurrenceDate(item), item.snoozeTime ?? item.time);
+}
+
+export function timeExists(date, time) {
+  const parsed = atLocal(date, time);
+  return localDate(parsed) === date && localTime(parsed) === time;
+}
+
+export function scheduleTimeExists(item) {
+  return timeExists(occurrenceDate(item), item.time) &&
+    (!item.snoozeDate || timeExists(item.snoozeDate, item.snoozeTime ?? item.time));
 }
 
 export function dueKey(item) {
@@ -98,7 +112,11 @@ function escapeText(text) {
     .replaceAll(',', '\\,').replaceAll(';', '\\;');
 }
 
-const stamp = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+function stamp(date) {
+  const year = date.getUTCFullYear();
+  if (!Number.isInteger(year) || year < 1 || year > 9999) throw new RangeError('Calendar UTC year is out of range.');
+  return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+}
 const encoder = new TextEncoder();
 
 function fold(line) {
@@ -117,6 +135,11 @@ function fold(line) {
   }
   lines.push(part);
   return lines.join('\r\n');
+}
+
+export function unchangedSelection(selected, current) {
+  const byId = new Map(current.map((item) => [item.id, item]));
+  return selected.filter((item) => sameReminder(item, byId.get(item.id)));
 }
 
 export const calendarEvent = (item, includeDetails, now) => calendarEvents([item], includeDetails, now);

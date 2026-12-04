@@ -14,7 +14,7 @@ Marching Bear Labs does not receive your reminder data. Hey You does not sell it
 
 If you export calendar events, Hey You downloads an `.ics` file to your device. The file includes event times and generic titles by default. Include the reminder text only if you want it in the file. The file does not include attached page links. If you import the file, your calendar provider can store or sync its contents.
 
-If you open an attached page or the optional donation link, your browser visits that site. Ko-fi handles donations under its own privacy policy. Hey You does not send your reminder data to Ko-fi.
+If you open an attached page, your browser visits that site. **View source** opens the project on GitHub. **Donate** opens Ko-fi, which handles donations under its own privacy policy. Hey You does not send your reminder data to GitHub or Ko-fi.
 
 ## Deletion
 
