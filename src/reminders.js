@@ -144,23 +144,23 @@ export function unchangedSelection(selected, current) {
 
 export const calendarEvent = (item, includeDetails, now) => calendarEvents([item], includeDetails, now);
 
-export function calendarTitle(item, includeDetails) {
+export function calendarTitle(item, includeDetails, privateTitle = 'Personal reminder') {
   // RFC 5545 permits tabs and encodes line breaks as TEXT escapes.
   const title = includeDetails ? item.text.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '') : '';
-  return title.trim() ? title : 'Personal reminder';
+  return title.trim() ? title : privateTitle;
 }
 
-export function calendarEvents(items, includeDetails = true, now = new Date()) {
+export function calendarEvents(items, includeDetails = true, now = new Date(), privateTitle) {
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hey You//Reminder//EN',
-    ...items.flatMap((item) => calendarEntry(item, includeDetails, now)),
+    ...items.flatMap((item) => calendarEntry(item, includeDetails, now, privateTitle)),
     'END:VCALENDAR', '',
   ].map(fold).join('\r\n');
 }
 
-function calendarEntry(item, includeDetails, now) {
+function calendarEntry(item, includeDetails, now, privateTitle) {
   const start = dueAt(item);
-  const summary = calendarTitle(item, includeDetails);
+  const summary = calendarTitle(item, includeDetails, privateTitle);
   return [
     'BEGIN:VEVENT', `UID:${item.id}-${stamp(start)}@thought-of-you.local`,
     `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(start)}`, 'DURATION:PT10M',

@@ -6,6 +6,8 @@ import {
 import { normalizeTheme, THEMES, THEME_KEY } from './themes.js';
 import { motionEnabled, MOTION_KEY } from './toolbar.js';
 
+import { counted, localizePage, msg, number, uiLocale } from './i18n.js';
+
 const $ = (selector) => document.querySelector(selector);
 const form = $('#capture');
 const kindSelect = form.elements.kind;
@@ -58,21 +60,21 @@ function captureSchedules(original, type, dateValue, timeValue, today, addPrep) 
 
 function showSchedule() {
   if (!validDate(date.value) || !validTime(time.value)) {
-    scheduleToggle.textContent = 'Choose date and time';
+    scheduleToggle.textContent = msg('chooseDateTime');
     return;
   }
   const today = localDate();
   const schedules = captureSchedules(editing, kind(), date.value, time.value, today, prep.checked);
   const [item] = schedules;
   if ((!editing || dueKey(editing) !== dueKey(item)) && schedules.some((entry) => !scheduleTimeExists(entry))) {
-    scheduleToggle.textContent = 'Choose another time';
+    scheduleToggle.textContent = msg('chooseOtherTime');
     return;
   }
   const scheduled = dueAt(item);
   const dayValue = localDate(scheduled);
-  const day = dayValue === today ? 'Today' : dayValue === shiftDays(today, 1) ? 'Tomorrow'
-    : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(scheduled);
-  const clock = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' }).format(scheduled);
+  const day = dayValue === today ? msg('today') : dayValue === shiftDays(today, 1) ? msg('tomorrow')
+    : new Intl.DateTimeFormat(uiLocale, { dateStyle: 'medium' }).format(scheduled);
+  const clock = new Intl.DateTimeFormat(uiLocale, { timeStyle: 'short' }).format(scheduled);
   scheduleToggle.textContent = `${day} · ${clock}`;
 }
 
@@ -81,10 +83,10 @@ function showKind(resetDate = false) {
   $('#quick').hidden = birthday;
   $('#prep-row').hidden = !birthday || !!editing;
   $('#link-row').hidden = birthday || !(editing?.url || page);
-  $('#link-label').textContent = editing?.url ? 'Keep the attached page' : 'Attach the current page';
-  $('#text-label').textContent = birthday ? 'Whose birthday?' : 'What do you want to remember?';
-  $('#date-label').textContent = birthday ? 'Birthday date' : 'Remind me on';
-  input.placeholder = birthday ? 'Maya' : kind() === 'promise' ? 'Send Dad the soup recipe' : 'Ask Maya how the interview went';
+  $('#link-label').textContent = editing?.url ? msg('keepPage') : msg('attachPage');
+  $('#text-label').textContent = birthday ? msg('birthdayPrompt') : msg('reminderPrompt');
+  $('#date-label').textContent = birthday ? msg('birthdayDate') : msg('newDateLabel');
+  input.placeholder = birthday ? msg('exampleName') : kind() === 'promise' ? msg('promiseExample') : msg('followExample');
   if (resetDate && !editing) {
     date.value = birthday ? '' : shiftDays(localDate(), 1);
     setScheduleExpanded(birthday);
@@ -102,7 +104,7 @@ class ReminderInputError extends Error {}
 function run(work) {
   void Promise.resolve().then(work).catch((error) => {
     const message = error instanceof ReminderInputError ? error.message
-      : error instanceof RangeError ? 'Choose a date within the supported range.' : 'That did not work. Try again.';
+      : error instanceof RangeError ? msg('dateRangeError') : msg('generalError');
     if (!(error instanceof ReminderInputError)) console.error(error);
     const alert = $('#error');
     alert.textContent = message;
@@ -119,11 +121,11 @@ async function saveItems(items, expected) {
       const stored = (await chrome.storage.local.get(key))[key];
       if (!stored) {
         throw new ReminderInputError(editing?.id === expected.id
-          ? 'Another view removed this reminder. Copy any text you need, then select Cancel changes.'
-          : 'Another view removed this reminder.');
+          ? msg('removedEditing')
+          : msg('removedElsewhere'));
       }
       if (!sameReminder(stored, expected)) {
-        throw new ReminderInputError('This reminder changed in another view. Open it again before you make changes.');
+        throw new ReminderInputError(msg('changedElsewhere'));
       }
     }
     if (items.length) await chrome.storage.local.set(Object.fromEntries(items.map((item) => [itemKey(item.id), item])));
@@ -154,7 +156,7 @@ function setupThemes() {
     preview.className = 'theme-preview';
     preview.setAttribute('aria-hidden', 'true');
     preview.dataset.theme = theme.id;
-    label.append(input, preview, element('span', theme.name));
+    label.append(input, preview, element('span', msg('theme_' + theme.id.replaceAll('-', '_'))));
     $(`#${theme.group}-themes`).append(label);
   }
   $('#open-settings').addEventListener('click', () => {
@@ -196,11 +198,12 @@ function setupThemes() {
   });
 }
 
-function action(label, item, work) {
+function action(key, item, work) {
+  const label = msg(key);
   const button = element('button', label);
   button.type = 'button';
-  button.dataset.reminderControl = label;
-  button.setAttribute('aria-label', `${label}: ${item.text}`);
+  button.dataset.reminderControl = key;
+  button.setAttribute('aria-label', msg('actionName', [label, item.text]));
   button.addEventListener('click', () => run(work));
   return button;
 }
@@ -209,8 +212,8 @@ function reset() {
   editing = undefined;
   form.reset();
   kindSelect.disabled = false;
-  save.textContent = 'Remind me';
-  $('#capture-title').textContent = 'New reminder';
+  save.textContent = msg('saveReminder');
+  $('#capture-title').textContent = msg('captureTitle');
   $('#cancel-edit').hidden = true;
   showKind(true);
 }
@@ -226,8 +229,8 @@ function edit(item) {
   $('#link').checked = Boolean(item.url);
   showKind();
   setScheduleExpanded(true);
-  save.textContent = 'Save changes';
-  $('#capture-title').textContent = 'Edit reminder';
+  save.textContent = msg('saveChanges');
+  $('#capture-title').textContent = msg('editReminder');
   $('#cancel-edit').hidden = false;
   input.focus();
 }
@@ -266,11 +269,11 @@ async function render() {
   clearTimeout(dueTimer);
   if (next) dueTimer = setTimeout(() => run(render), Math.min(dueAt(next).getTime() - now, 2_147_483_647));
   $('#ready').hidden = ready === 0;
-  $('#ready-count').textContent = String(ready);
+  $('#ready-count').textContent = number(ready);
   $('#upcoming').hidden = ready > 0 && upcoming === 0;
   $('#empty').hidden = items.length > 0;
   const count = $('#reminder-count');
-  count.textContent = `${upcoming} ${upcoming === 1 ? 'reminder' : 'reminders'}`;
+  count.textContent = counted('reminderCount', upcoming);
   count.hidden = upcoming === 0;
   const openItems = new Set([...document.querySelectorAll('li details[open]')].map((node) => node.dataset.id));
   const focusedControl = document.activeElement?.dataset.reminderControl;
@@ -278,17 +281,17 @@ async function render() {
   const readyRows = document.createDocumentFragment();
   const upcomingRows = document.createDocumentFragment();
   let target;
-  const detailFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'short' });
-  const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
-  const weekdayFormat = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
-  const dayFormat = new Intl.DateTimeFormat(undefined, { day: 'numeric' });
-  const timeFormat = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' });
+  const detailFormat = new Intl.DateTimeFormat(uiLocale, { dateStyle: 'full', timeStyle: 'short' });
+  const dateFormat = new Intl.DateTimeFormat(uiLocale, { dateStyle: 'medium' });
+  const weekdayFormat = new Intl.DateTimeFormat(uiLocale, { weekday: 'short' });
+  const dayFormat = new Intl.DateTimeFormat(uiLocale, { day: 'numeric' });
+  const timeFormat = new Intl.DateTimeFormat(uiLocale, { timeStyle: 'short' });
   for (const item of items) {
     const li = element('li');
     li.dataset.reminderId = item.id;
     const when = dueAt(item);
     const due = when.getTime() <= now;
-    const label = item.birthday ? item.lead ? 'Birthday prep' : 'Birthday' : item.kind === 'promise' ? 'Promise' : 'Follow-up';
+    const label = item.birthday ? item.lead ? msg('birthdayPrep') : msg('kindBirthday') : item.kind === 'promise' ? msg('promise') : msg('followUp');
     const more = element('details');
     more.dataset.id = item.id;
     const selected = initialFocus && due && item.id === destination;
@@ -316,9 +319,9 @@ async function render() {
     if (selected) target = summary;
     const panel = element('div');
     panel.className = 'reminder-details';
-    panel.append(element('p', `${dateFormat.format(when)}${item.birthday ? ' · Yearly' : ''}`));
+    panel.append(element('p', item.birthday ? msg('yearlyDate', dateFormat.format(when)) : dateFormat.format(when)));
     if (safePage(item.url)) {
-      const link = element('a', 'Open attached page');
+      const link = element('a', msg('openPage'));
       link.dataset.reminderControl = 'page';
       link.href = item.url;
       link.target = '_blank';
@@ -330,22 +333,22 @@ async function render() {
     const quickActions = element('div');
     quickActions.className = 'actions ready-actions';
     (due ? quickActions : actions).append(
-      action('Done', item, finish(item, 'Reminder marked done.')),
-      action('Later', item, async () => {
+      action('doneAction', item, finish(item, msg('markedDone'))),
+      action('laterAction', item, async () => {
         const tomorrow = shiftDays(localDate(), 1);
         const base = shiftDays(localDate(when), 1);
         await saveItems([{ ...item, snoozeDate: base > tomorrow ? base : tomorrow, snoozeTime: item.snoozeTime ?? item.time }], item);
         await render();
         focusReminders();
-        status('Reminder moved one day later.');
+        status(msg('movedLater'));
       }),
     );
     actions.append(
-      action('Calendar', item, () => openCalendar([item])),
-      action('Edit', item, () => edit(item)),
-      action('Let it go', item, finish(item, 'Reminder skipped.')),
+      action('calendarAction', item, () => openCalendar([item])),
+      action('editAction', item, () => edit(item)),
+      action(item.birthday ? 'skipYear' : 'skipAction', item, finish(item, msg(item.birthday ? 'skippedYear' : 'skipped'))),
     );
-    if (item.birthday) actions.append(action('Remove yearly reminder', item, finish(item, 'Yearly reminder removed.', true)));
+    if (item.birthday) actions.append(action('removeYearly', item, finish(item, msg('removedYearly'), true)));
     panel.append(actions);
     more.append(summary, panel);
     li.append(more);
@@ -410,11 +413,12 @@ form.addEventListener('submit', (event) => {
       if ((!original || dueKey(original) !== dueKey(schedules[0])) && schedules.some((entry) => !scheduleTimeExists(entry))) {
         setScheduleExpanded(true);
         time.focus();
-        throw new ReminderInputError('The local clock skips this time on a reminder date. Choose another time.');
+        throw new ReminderInputError(msg('skippedTime'));
       }
       const items = schedules.map((item) => ({
-        ...item, id: original?.id ?? crypto.randomUUID(), name: isBirthday ? value : null, url,
-        text: !isBirthday ? value : item.lead ? `Plan for ${value}’s birthday` : `Wish ${value} a happy birthday`,
+        ...item, id: original?.id ?? crypto.randomUUID(), url,
+        ...(!isBirthday ? { name: null, text: value } : original && value === (original.name ?? original.text)
+          ? { text: original.text } : { name: value, text: msg(item.lead ? 'planBirthday' : 'wishBirthday', value) }),
       }));
       await saveItems(items, original);
       if (editing === original) {
@@ -422,7 +426,7 @@ form.addEventListener('submit', (event) => {
         input.focus();
       }
       await render();
-      status('Reminder saved.');
+      status(msg('saved'));
     } finally {
       save.disabled = false;
     }
@@ -439,18 +443,18 @@ function updateCalendarCount() {
   const count = selected.length;
   const preview = $('#title-preview');
   preview.hidden = !count;
-  preview.textContent = count ? `${count > 1 ? 'First event' : 'Event title'}: ${calendarTitle(selected[0], $('#details').checked)}` : '';
-  $('#calendar-count').textContent = `${count} of ${calendarItems.length} selected`;
+  preview.textContent = count ? msg(count > 1 ? 'firstEventPreview' : 'eventPreview', calendarTitle(selected[0], $('#details').checked, msg('personalReminder'))) : '';
+  $('#calendar-count').textContent = msg('selectedCount', [number(count), number(calendarItems.length)]);
   calendarDownload.disabled = count === 0 || calendarPending === calendarItems;
 }
 
 function fillCalendar(items, batch, checked = new Set()) {
   calendarItems = items;
-  $('#calendar-title').textContent = batch ? 'Export calendar events' : 'Add to a calendar';
+  $('#calendar-title').textContent = batch ? msg('calendarBatch') : msg('calendarAdd');
   $('#calendar-picker').hidden = !batch;
   calendarList.replaceChildren();
   if (batch) {
-    const format = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    const format = new Intl.DateTimeFormat(uiLocale, { dateStyle: 'medium', timeStyle: 'short' });
     for (const [index, item] of items.entries()) {
       const li = element('li');
       const label = element('label');
@@ -500,7 +504,7 @@ for (const [selector, checked] of [['#calendar-all', true], ['#calendar-clear', 
 }
 
 function downloadCalendar(items, includeDetails) {
-  const content = calendarEvents(items, includeDetails);
+  const content = calendarEvents(items, includeDetails, new Date(), msg('personalReminder'));
   const url = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' }));
   const link = element('a');
   link.href = url;
@@ -534,19 +538,19 @@ dialog.querySelector('form').addEventListener('submit', async (event) => {
         if (!stillSelected()) return;
         $('#private-title').checked = true;
         fillCalendar(choices, true, new Set(unchanged.map((item) => item.id)));
-        calendarError(choices.length ? 'The reminders changed. Review your selection before downloading.'
-          : 'No reminders remain to export. Select Cancel.');
+        calendarError(choices.length ? msg('changedSelection')
+          : msg('noExport'));
         return;
       }
       downloadCalendar(unchanged, includeDetails);
       dialog.close();
-      status(unchanged.length === 1 ? 'Calendar event downloaded.' : `${unchanged.length} calendar events downloaded.`);
+      status(counted('downloaded', unchanged.length));
     });
   } catch (error) {
     if (dialog.open && snapshot === calendarItems) {
       calendarError(error instanceof RangeError
-        ? 'An event is outside the calendar date range. Change its date or leave it out of the export.'
-        : 'Could not download the calendar file. Try again.');
+        ? msg('exportRange')
+        : msg('exportFailure'));
     }
     if (!(error instanceof RangeError)) console.error(error);
   } finally {
@@ -564,12 +568,13 @@ dialog.addEventListener('close', () => {
   // Chrome cannot restore focus to a button that the reminder list replaced.
   const row = calendarReturnId ? $(`[data-reminder-id="${CSS.escape(calendarReturnId)}"]`) : null;
   const target = calendarReturnId
-    ? row?.querySelector('details[open] [data-reminder-control="Calendar"]') ?? row?.querySelector('summary')
+    ? row?.querySelector('details[open] [data-reminder-control="calendarAction"]') ?? row?.querySelector('summary')
     : exportCalendar.hidden ? null : exportCalendar;
   if (target) target.focus();
   else focusReminders();
 });
 
+localizePage();
 setupThemes();
 reset();
 run(render);

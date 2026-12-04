@@ -1,0 +1,410 @@
+{
+  "actionName": {
+    "message": "$ACTION$ : $TEXT$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "alertsNote": {
+    "message": "Gardez Chrome ouvert et activez les notifications."
+  },
+  "alertsTitle": {
+    "message": "Alertes"
+  },
+  "appearance": {
+    "message": "Apparence"
+  },
+  "attachPage": {
+    "message": "Joindre la page actuelle"
+  },
+  "birthdayDate": {
+    "message": "Date d’anniversaire"
+  },
+  "birthdayPrep": {
+    "message": "Préparatifs d’anniversaire"
+  },
+  "birthdayPrompt": {
+    "message": "De qui est-ce l’anniversaire?"
+  },
+  "calendarAction": {
+    "message": "Calendrier"
+  },
+  "calendarAdd": {
+    "message": "Ajouter à un calendrier"
+  },
+  "calendarBatch": {
+    "message": "Exporter des événements"
+  },
+  "calendarImport": {
+    "message": "Importez le fichier .ics dans votre calendrier. Vérifiez les alertes de l’événement après l’importation."
+  },
+  "calendarLegend": {
+    "message": "Titre de l’événement"
+  },
+  "calendarNote": {
+    "message": "Pour télécharger un événement, choisissez « Calendrier » dans le rappel."
+  },
+  "calendarPrivacyNote": {
+    "message": "Les personnes qui peuvent voir votre calendrier ou vos alertes peuvent voir le titre de l’événement."
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "cancelEdit": {
+    "message": "Annuler les modifications"
+  },
+  "captureTitle": {
+    "message": "Nouveau rappel"
+  },
+  "catalogLanguage": {
+    "message": "fr-CA"
+  },
+  "changedElsewhere": {
+    "message": "Ce rappel a changé dans une autre fenêtre. Ouvrez-le de nouveau avant de le modifier."
+  },
+  "changedSelection": {
+    "message": "Les rappels ont changé. Vérifiez votre sélection avant le téléchargement."
+  },
+  "chooseDateTime": {
+    "message": "Choisir la date et l’heure"
+  },
+  "chooseOtherTime": {
+    "message": "Choisir une autre heure"
+  },
+  "chooseReminders": {
+    "message": "Choisir des rappels"
+  },
+  "clearSelection": {
+    "message": "Tout désélectionner"
+  },
+  "darkThemes": {
+    "message": "Thèmes sombres"
+  },
+  "dateRangeError": {
+    "message": "Choisissez une date dans la période permise."
+  },
+  "dialogClose": {
+    "message": "Fermer"
+  },
+  "donate": {
+    "message": "Faire un don"
+  },
+  "donateAriaLabel": {
+    "message": "Faire un don avec Ko-fi (s’ouvre dans un nouvel onglet)"
+  },
+  "donateKofi": {
+    "message": "Faire un don avec Ko-fi"
+  },
+  "doneAction": {
+    "message": "C’est fait"
+  },
+  "downloadIcs": {
+    "message": "Télécharger le fichier .ics"
+  },
+  "downloadedOne": {
+    "message": "Événement téléchargé."
+  },
+  "downloadedOther": {
+    "message": "$COUNT$ événements téléchargés.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "editAction": {
+    "message": "Modifier"
+  },
+  "editReminder": {
+    "message": "Modifier le rappel"
+  },
+  "emptyMessage": {
+    "message": "Aucun rappel pour l’instant."
+  },
+  "eventPreview": {
+    "message": "Titre de l’événement : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "eventTitleLabel": {
+    "message": "Texte du rappel"
+  },
+  "exampleName": {
+    "message": "Maya"
+  },
+  "exportCalendar": {
+    "message": "Exporter vers un calendrier"
+  },
+  "exportFailure": {
+    "message": "Impossible de télécharger le fichier de calendrier. Réessayez."
+  },
+  "exportRange": {
+    "message": "La date d’un événement dépasse la période permise. Modifiez sa date ou retirez-le de la sélection."
+  },
+  "extDescription": {
+    "message": "Pensez à prendre des nouvelles, à appeler pour un anniversaire ou à tenir une petite promesse."
+  },
+  "firstEventPreview": {
+    "message": "Premier événement : $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "followExample": {
+    "message": "Demander à Maya comment s’est passée son entrevue"
+  },
+  "followUp": {
+    "message": "Suivi"
+  },
+  "generalError": {
+    "message": "L’opération a échoué. Réessayez."
+  },
+  "inAWeek": {
+    "message": "Dans une semaine"
+  },
+  "keepPage": {
+    "message": "Garder le lien vers la page"
+  },
+  "kindBirthday": {
+    "message": "Anniversaire"
+  },
+  "kindFollow": {
+    "message": "Prendre des nouvelles"
+  },
+  "kindPromise": {
+    "message": "Tenir une promesse"
+  },
+  "laterAction": {
+    "message": "Plus tard"
+  },
+  "lightThemes": {
+    "message": "Thèmes clairs"
+  },
+  "listTitle": {
+    "message": "À venir"
+  },
+  "markedDone": {
+    "message": "Rappel marqué comme terminé."
+  },
+  "motionLabel": {
+    "message": "Animer Bedhead une fois à l’heure du rappel"
+  },
+  "movedLater": {
+    "message": "Rappel reporté d’une journée."
+  },
+  "newDateLabel": {
+    "message": "Me le rappeler le"
+  },
+  "noExport": {
+    "message": "Il ne reste aucun rappel à exporter. Choisissez « Annuler »."
+  },
+  "noticeOne": {
+    "message": "Vous avez un rappel personnel."
+  },
+  "noticeOther": {
+    "message": "Vous avez des rappels personnels."
+  },
+  "openPage": {
+    "message": "Ouvrir la page jointe"
+  },
+  "personalReminder": {
+    "message": "Rappel personnel"
+  },
+  "planBirthday": {
+    "message": "Préparatifs d’anniversaire : $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "prepLabel": {
+    "message": "Me le rappeler une semaine à l’avance pour planifier ou envoyer une carte"
+  },
+  "privacyNote": {
+    "message": "Hey You conserve vos notes dans ce profil. Les fichiers de calendrier contiennent le texte du rappel, sauf si vous choisissez « Rappel personnel »."
+  },
+  "privacyNoteFooter": {
+    "message": "Notes privées · Enregistrées sur cet appareil"
+  },
+  "privacyTitle": {
+    "message": "Confidentialité"
+  },
+  "promise": {
+    "message": "Promesse"
+  },
+  "promiseExample": {
+    "message": "Envoyer la recette de soupe à papa"
+  },
+  "quickDatesAria": {
+    "message": "Dates suggérées"
+  },
+  "readyTitle": {
+    "message": "À voir maintenant"
+  },
+  "reminderCountOne": {
+    "message": "$COUNT$ rappel",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderCountOther": {
+    "message": "$COUNT$ rappels",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderPrompt": {
+    "message": "De quoi voulez-vous vous souvenir?"
+  },
+  "reminderTypeAria": {
+    "message": "Type de rappel"
+  },
+  "removeYearly": {
+    "message": "Supprimer le rappel annuel"
+  },
+  "removedEditing": {
+    "message": "Ce rappel a été supprimé dans une autre fenêtre. Copiez le texte à conserver, puis choisissez « Annuler les modifications »."
+  },
+  "removedElsewhere": {
+    "message": "Ce rappel a été supprimé dans une autre fenêtre."
+  },
+  "removedYearly": {
+    "message": "Rappel annuel supprimé."
+  },
+  "saveChanges": {
+    "message": "Enregistrer"
+  },
+  "saveReminder": {
+    "message": "Me le rappeler"
+  },
+  "saved": {
+    "message": "Rappel enregistré."
+  },
+  "selectAll": {
+    "message": "Tout sélectionner"
+  },
+  "selectedCount": {
+    "message": "Sélection : $COUNT$ sur $TOTAL$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "settingsError": {
+    "message": "Impossible d’enregistrer ce réglage. Réessayez."
+  },
+  "skipAction": {
+    "message": "Ignorer ce rappel"
+  },
+  "skipYear": {
+    "message": "Ignorer cette année"
+  },
+  "skippedYear": {
+    "message": "Rappel ignoré pour cette année."
+  },
+  "skipped": {
+    "message": "Rappel ignoré."
+  },
+  "skippedTime": {
+    "message": "Cette heure n’existe pas à la date d’un des rappels en raison du changement d’heure. Choisissez une autre heure."
+  },
+  "supportByline": {
+    "message": "Conçu avec amour par Marching Bear Labs."
+  },
+  "supportTitle": {
+    "message": "Gratuit et à code source ouvert"
+  },
+  "theme_after_hours": {
+    "message": "Après la fermeture"
+  },
+  "theme_darkroom": {
+    "message": "Chambre noire"
+  },
+  "theme_day_shift": {
+    "message": "Quart de jour"
+  },
+  "theme_ember": {
+    "message": "Braise"
+  },
+  "theme_lemon_ink": {
+    "message": "Encre citron"
+  },
+  "theme_low_tide": {
+    "message": "Marée basse"
+  },
+  "theme_rosewood": {
+    "message": "Bois de rose"
+  },
+  "theme_tidepool": {
+    "message": "Bassin de marée"
+  },
+  "timeLabel": {
+    "message": "Heure"
+  },
+  "today": {
+    "message": "Aujourd’hui"
+  },
+  "tomorrow": {
+    "message": "Demain"
+  },
+  "toolbarReadyOne": {
+    "message": "Hey You : $COUNT$ rappel à voir",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toolbarReadyOther": {
+    "message": "Hey You : $COUNT$ rappels à voir",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "unreadableError": {
+    "message": "Hey You n’a pas pu lire certains rappels. Il ne les a pas supprimés."
+  },
+  "viewSource": {
+    "message": "Voir le code source"
+  },
+  "wishBirthday": {
+    "message": "Souhaiter bonne fête à $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "yearlyDate": {
+    "message": "$DATE$ · Chaque année",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  }
+}

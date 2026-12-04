@@ -1,0 +1,410 @@
+{
+  "actionName": {
+    "message": "$ACTION$: $TEXT$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "alertsNote": {
+    "message": "Keep Chrome running and allow notifications."
+  },
+  "alertsTitle": {
+    "message": "Alerts"
+  },
+  "appearance": {
+    "message": "Appearance"
+  },
+  "attachPage": {
+    "message": "Attach the current page"
+  },
+  "birthdayDate": {
+    "message": "Birthday date"
+  },
+  "birthdayPrep": {
+    "message": "Birthday prep"
+  },
+  "birthdayPrompt": {
+    "message": "Whose birthday?"
+  },
+  "calendarAction": {
+    "message": "Calendar"
+  },
+  "calendarAdd": {
+    "message": "Add to a calendar"
+  },
+  "calendarBatch": {
+    "message": "Export calendar events"
+  },
+  "calendarImport": {
+    "message": "Import the .ics file into your calendar. Check the event alerts after import."
+  },
+  "calendarLegend": {
+    "message": "Calendar title"
+  },
+  "calendarNote": {
+    "message": "Use Calendar on a reminder to download an event."
+  },
+  "calendarPrivacyNote": {
+    "message": "People who can see your calendar or alerts may see the event title."
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "cancelEdit": {
+    "message": "Cancel changes"
+  },
+  "captureTitle": {
+    "message": "New reminder"
+  },
+  "catalogLanguage": {
+    "message": "en"
+  },
+  "changedElsewhere": {
+    "message": "This reminder changed in another view. Open it again before you make changes."
+  },
+  "changedSelection": {
+    "message": "The reminders changed. Review your selection before downloading."
+  },
+  "chooseDateTime": {
+    "message": "Choose date and time"
+  },
+  "chooseOtherTime": {
+    "message": "Choose another time"
+  },
+  "chooseReminders": {
+    "message": "Choose reminders"
+  },
+  "clearSelection": {
+    "message": "Clear"
+  },
+  "darkThemes": {
+    "message": "Dark themes"
+  },
+  "dateRangeError": {
+    "message": "Choose a date within the supported range."
+  },
+  "dialogClose": {
+    "message": "Close"
+  },
+  "donate": {
+    "message": "Donate"
+  },
+  "donateAriaLabel": {
+    "message": "Donate with Ko-fi (opens in a new tab)"
+  },
+  "donateKofi": {
+    "message": "Donate with Ko-fi"
+  },
+  "doneAction": {
+    "message": "Done"
+  },
+  "downloadIcs": {
+    "message": "Download .ics"
+  },
+  "downloadedOne": {
+    "message": "Calendar event downloaded."
+  },
+  "downloadedOther": {
+    "message": "$COUNT$ calendar events downloaded.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "editAction": {
+    "message": "Edit"
+  },
+  "editReminder": {
+    "message": "Edit reminder"
+  },
+  "emptyMessage": {
+    "message": "No reminders yet."
+  },
+  "eventPreview": {
+    "message": "Event title: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "eventTitleLabel": {
+    "message": "Reminder text"
+  },
+  "exampleName": {
+    "message": "Maya"
+  },
+  "exportCalendar": {
+    "message": "Export calendar"
+  },
+  "exportFailure": {
+    "message": "Could not download the calendar file. Try again."
+  },
+  "exportRange": {
+    "message": "An event is outside the calendar date range. Change its date or leave it out of the export."
+  },
+  "extDescription": {
+    "message": "Remember to ask how it went, call on a birthday, or keep a small promise."
+  },
+  "firstEventPreview": {
+    "message": "First event: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "followExample": {
+    "message": "Ask Maya how the interview went"
+  },
+  "followUp": {
+    "message": "Follow-up"
+  },
+  "generalError": {
+    "message": "That did not work. Try again."
+  },
+  "inAWeek": {
+    "message": "In a week"
+  },
+  "keepPage": {
+    "message": "Keep the attached page"
+  },
+  "kindBirthday": {
+    "message": "Birthday"
+  },
+  "kindFollow": {
+    "message": "Follow up"
+  },
+  "kindPromise": {
+    "message": "Keep a promise"
+  },
+  "laterAction": {
+    "message": "Later"
+  },
+  "lightThemes": {
+    "message": "Light themes"
+  },
+  "listTitle": {
+    "message": "Coming up"
+  },
+  "markedDone": {
+    "message": "Reminder marked done."
+  },
+  "motionLabel": {
+    "message": "Animate Bedhead once when a reminder is due"
+  },
+  "movedLater": {
+    "message": "Reminder moved one day later."
+  },
+  "newDateLabel": {
+    "message": "Remind me on"
+  },
+  "noExport": {
+    "message": "No reminders remain to export. Select Cancel."
+  },
+  "noticeOne": {
+    "message": "You have a personal reminder."
+  },
+  "noticeOther": {
+    "message": "You have personal reminders."
+  },
+  "openPage": {
+    "message": "Open attached page"
+  },
+  "personalReminder": {
+    "message": "Personal reminder"
+  },
+  "planBirthday": {
+    "message": "Plan for $NAME$’s birthday",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "prepLabel": {
+    "message": "Remind me a week early to plan or send a card"
+  },
+  "privacyNote": {
+    "message": "Hey You stores notes in this profile. Calendar exports include reminder text unless you choose Personal reminder."
+  },
+  "privacyNoteFooter": {
+    "message": "Private notes · Saved on this device"
+  },
+  "privacyTitle": {
+    "message": "Privacy"
+  },
+  "promise": {
+    "message": "Promise"
+  },
+  "promiseExample": {
+    "message": "Send Dad the soup recipe"
+  },
+  "quickDatesAria": {
+    "message": "Suggested dates"
+  },
+  "readyTitle": {
+    "message": "Ready now"
+  },
+  "reminderCountOne": {
+    "message": "$COUNT$ reminder",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderCountOther": {
+    "message": "$COUNT$ reminders",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderPrompt": {
+    "message": "What do you want to remember?"
+  },
+  "reminderTypeAria": {
+    "message": "Reminder type"
+  },
+  "removeYearly": {
+    "message": "Remove yearly reminder"
+  },
+  "removedEditing": {
+    "message": "Another view removed this reminder. Copy any text you need, then select Cancel changes."
+  },
+  "removedElsewhere": {
+    "message": "Another view removed this reminder."
+  },
+  "removedYearly": {
+    "message": "Yearly reminder removed."
+  },
+  "saveChanges": {
+    "message": "Save changes"
+  },
+  "saveReminder": {
+    "message": "Remind me"
+  },
+  "saved": {
+    "message": "Reminder saved."
+  },
+  "selectAll": {
+    "message": "Select all"
+  },
+  "selectedCount": {
+    "message": "$COUNT$ of $TOTAL$ selected",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "settingsError": {
+    "message": "Could not save your setting. Try again."
+  },
+  "skipAction": {
+    "message": "Let it go"
+  },
+  "skipYear": {
+    "message": "Skip this year"
+  },
+  "skippedYear": {
+    "message": "Yearly reminder skipped for this year."
+  },
+  "skipped": {
+    "message": "Reminder skipped."
+  },
+  "skippedTime": {
+    "message": "The local clock skips this time on a reminder date. Choose another time."
+  },
+  "supportByline": {
+    "message": "Made with love by Marching Bear Labs."
+  },
+  "supportTitle": {
+    "message": "Free and open source"
+  },
+  "theme_after_hours": {
+    "message": "After Hours"
+  },
+  "theme_darkroom": {
+    "message": "Darkroom"
+  },
+  "theme_day_shift": {
+    "message": "Day Shift"
+  },
+  "theme_ember": {
+    "message": "Ember"
+  },
+  "theme_lemon_ink": {
+    "message": "Lemon Ink"
+  },
+  "theme_low_tide": {
+    "message": "Low Tide"
+  },
+  "theme_rosewood": {
+    "message": "Rosewood"
+  },
+  "theme_tidepool": {
+    "message": "Tidepool"
+  },
+  "timeLabel": {
+    "message": "Time"
+  },
+  "today": {
+    "message": "Today"
+  },
+  "tomorrow": {
+    "message": "Tomorrow"
+  },
+  "toolbarReadyOne": {
+    "message": "Hey You: $COUNT$ reminder ready",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toolbarReadyOther": {
+    "message": "Hey You: $COUNT$ reminders ready",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "unreadableError": {
+    "message": "Hey You could not read some reminders. It did not remove them."
+  },
+  "viewSource": {
+    "message": "View source"
+  },
+  "wishBirthday": {
+    "message": "Wish $NAME$ a happy birthday",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "yearlyDate": {
+    "message": "$DATE$ · Yearly",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  }
+}

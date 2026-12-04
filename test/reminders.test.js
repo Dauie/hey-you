@@ -174,6 +174,18 @@ test('Event titles and alerts omit forbidden controls but preserve valid TEXT', 
   assert.match(empty, /DESCRIPTION:Personal reminder\r\n/);
 });
 
+test('Canadian French calendar exports preserve saved text and localize private alerts', () => {
+  const item = { ...birthday, text: 'Call Élodie · $1' };
+  for (const details of [true, false]) {
+    const result = calendarEvents([item], details, new Date(), 'Rappel personnel');
+    for (const field of ['SUMMARY', 'DESCRIPTION']) {
+      assert.ok(result.includes(`\r\n${field}:${details ? item.text : 'Rappel personnel'}\r\n`));
+    }
+    assert.ok(!result.includes(item.url));
+    if (!details) assert.ok(!result.includes(item.text));
+  }
+});
+
 test('Calendar text cannot add fields and folds long Unicode lines', () => {
   const item = { ...birthday, text: '🌼'.repeat(30) + ', Maya;\nATTENDEE:other@example.com' };
   const calendar = calendarEvent(item, true);

@@ -14,6 +14,12 @@ Hey You is free to use. Marching Bear Labs releases the source under the [MIT li
 
 To keep reminders from the earlier prototype, reload the existing extension in Chrome. Do not remove it first.
 
+## Interface language
+
+The Canadian pilot includes English and Canadian French. Chrome selects a bundled catalog from its interface language. French variants use Canadian French. Other unsupported languages use English. Hey You does not use the current page or your location to select a language.
+
+Changing the interface language does not translate your saved reminders or change their schedules. Calendar exports keep the saved text unless you choose a private title.
+
 ## Appearance
 
 Open **Settings** in the popup to choose a theme or turn off toolbar motion. Chrome saves these choices in the current profile.
@@ -31,7 +37,7 @@ To make an optional donation, open [Ko-fi](https://ko-fi.com/marchingbear) from 
 - For a birthday, you can also set a yearly reminder one week early.
 - Bedhead perks up once when a reminder is due. The toolbar keeps a still icon and the due count. It does not repeat the motion for missed reminders.
 - **Ready now** shows due reminders first, with **Done** and **Later** available directly. Click a notification to open the due reminder or the list.
-- **Later** moves a reminder one day forward. **Let it go** skips a reminder and keeps future yearly reminders.
+- **Later** moves a reminder one day forward. **Let it go** skips a one-time reminder. **Skip this year** keeps future yearly reminders.
 - **Calendar** downloads one event. **Export calendar** lets you choose several reminders and download one `.ics` file.
 - Each birthday exports as one event, not a recurring series. Check event alerts after you import the file.
 - Calendar events use the reminder text as the title. Choose **Personal reminder** to keep the text out of the file and its alerts. Exports never include the attached link.
@@ -52,9 +58,11 @@ Run `npm run check` and `npm test`. The extension has no dependencies or build s
 
 ## Chrome Web Store release
 
-- Upload `dist/hey-you.zip`. Keep `manifest.json` and `LICENSE` at the root of the ZIP.
+- Test the separate Canadian pilot package, `dist/hey-you-0.5.0-ca-pilot.zip`. The earlier `dist/hey-you.zip` does not contain the translations.
+- Keep `manifest.json`, `LICENSE`, and `_locales/` at the root of the pilot ZIP.
 - Use the 128 px icon from `src/icon.png`. Use `dist/store/01-remember.png` and `dist/store/02-follow-through.png` for the listing screenshots.
 - Lead with the premise: **Hey You helps you remember to reach out. Set a reminder to ask how it went, call on a birthday, or keep a small promise. Hey You reminds you. You send the message or make the call.**
+- For the French listing, use the matching screenshots in `dist/store/fr/`. The suggested copy is: **Pensez à prendre des nouvelles. Créez un rappel pour demander à quelqu’un comment s’est passée son entrevue, appeler pour un anniversaire ou tenir une petite promesse. Hey You vous le rappelle. C’est vous qui écrivez ou qui appelez.**
 - Use the [public privacy policy](https://github.com/Dauie/hey-you/blob/main/PRIVACY.md) in the Privacy practices tab. Verify that it shows the current policy without sign-in before submission.
 - State the single purpose: **Set and manage personal reminders for friends and family.**
 - Explain `storage` for local reminders and settings, `alarms` for due checks, and `notifications` for generic alerts.

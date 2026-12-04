@@ -1,6 +1,8 @@
 import { dueKey, sentKey, withReminderLock } from './reminders.js';
 import { dueReminders, MOTION_KEY, newDueReminders, reminderDestination, shouldNudge } from './toolbar.js';
 
+import { counted, number } from './i18n.js';
+
 const alarm = 'check-reminders';
 const notice = 'personal-reminders';
 const sessionKey = 'toolbar:session';
@@ -23,7 +25,7 @@ async function setIcon(state) {
 async function updateToolbar(due, nudge) {
   const count = due.length;
   const steady = count ? 'ready' : 'rest';
-  await chrome.action.setTitle({ title: count ? `Hey You: ${count} ${count === 1 ? 'reminder' : 'reminders'} ready` : 'Hey You' });
+  await chrome.action.setTitle({ title: count ? counted('toolbarReady', count) : 'Hey You' });
   await chrome.action.setBadgeBackgroundColor({ color: '#762b51' });
   if (nudge) {
     try {
@@ -33,7 +35,7 @@ async function updateToolbar(due, nudge) {
       console.error(error);
     }
   }
-  await chrome.action.setBadgeText({ text: count > 99 ? '99+' : count ? String(count) : '' });
+  await chrome.action.setBadgeText({ text: count > 99 ? '99+' : count ? number(count) : '' });
   await setIcon(steady);
 }
 
@@ -69,7 +71,7 @@ async function checkNotifications() {
         type: 'basic',
         iconUrl: 'icon.png',
         title: 'Hey You',
-        message: due.length === 1 ? 'You have a personal reminder.' : 'You have personal reminders.',
+        message: counted('notice', due.length),
       });
       Object.assign(delivered, markers(fresh));
     }

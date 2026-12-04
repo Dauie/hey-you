@@ -116,8 +116,8 @@ dialog::backdrop { background: #17212d88; }
 .support-links { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
 .support-links a { padding: 5px 8px; border: 1px solid var(--stroke); border-radius: 7px; color: var(--badgeink); font-size: 11px; font-weight: 700; }
 .support-links a + a { background: var(--badge); }
-.settings-notes { display: grid; gap: 6px; margin: 3px 0 0; font-size: 11px; }
-.settings-notes div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 6px; }
+.settings-notes { display: grid; grid-template-columns: minmax(4em, max-content) minmax(0, 1fr); gap: 6px; margin: 3px 0 0; font-size: 11px; }
+.settings-notes div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
 .settings-notes dt { font-weight: 700; }
 .settings-notes dd { margin: 0; color: var(--muted); }
 .error { margin-top: 6px; color: var(--ink); background: var(--badge); border-left: 2px solid var(--badgeink); padding: 5px; }
