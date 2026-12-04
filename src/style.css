@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-:root { --gutter: 22px; --reminder-indent: 46px; width: 456px; font: 14px/1.4 'Segoe UI', system-ui, sans-serif; }
+:root { --gutter: 22px; --reminder-indent: 46px; --field-line: color-mix(in srgb, var(--muted) 76%, var(--entry)); width: 456px; font: 14px/1.4 'Segoe UI', system-ui, sans-serif; }
 :root[data-view="page"] { width: auto; }
 body { margin: 0; color: var(--ink); background: var(--base); }
 main { min-height: 414px; display: flex; flex-direction: column; }
@@ -34,7 +34,7 @@ form { display: grid; gap: 8px; }
 .quick, .actions, .form-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .form-actions { justify-content: flex-end; }
 button, select { min-height: 30px; cursor: pointer; border: 1px solid var(--stroke); border-radius: 8px; background: var(--base); color: var(--ink); font: inherit; font-size: 11px; font-weight: 650; padding: 5px 8px; }
-.capture-heading select { min-height: 27px; color: var(--muted); }
+.capture-heading select { min-height: 27px; border-color: var(--field-line); color: var(--muted); }
 .header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .header-button { color: var(--headink); background: var(--header); border-color: var(--menuline); }
 .settings-button { display: grid; place-items: center; min-width: 31px; padding: 4px; }
@@ -45,7 +45,7 @@ button:disabled, select:disabled { cursor: default; opacity: .75; }
 #schedule-toggle[aria-expanded="true"] { background: var(--badge); color: var(--badgeink); }
 #schedule-fields { display: grid; gap: 6px; padding: 9px; border: 1px solid var(--stroke); border-radius: 9px; background: var(--entry); }
 .date-row label { font-size: 11px; color: var(--muted); }
-input[type="text"], input[type="date"], input[type="time"] { width: 100%; min-width: 0; min-height: 36px; border: 1px solid var(--stroke); border-radius: 9px; padding: 7px 9px; background: var(--entry); color: var(--ink); font: inherit; font-size: 13px; }
+input[type="text"], input[type="date"], input[type="time"] { width: 100%; min-width: 0; min-height: 36px; border: 1px solid var(--field-line); border-radius: 9px; padding: 7px 9px; background: var(--entry); color: var(--ink); font: inherit; font-size: 13px; }
 ::placeholder { opacity: 1; color: var(--muted); }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--badgeink); }
 .date-row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }

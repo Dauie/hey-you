@@ -28,6 +28,7 @@ let page = '';
 let editing;
 let calendarItems = [];
 let calendarPending;
+let calendarReturnId;
 let renderVersion = 0;
 let dueTimer;
 let initialFocus = true;
@@ -474,6 +475,7 @@ function fillCalendar(items, batch, checked = new Set()) {
 
 function openCalendar(items, batch = false) {
   if (!items.length || dialog.open) return;
+  calendarReturnId = batch ? undefined : items[0].id;
   $('#details').checked = true;
   fillCalendar(items, batch);
   $('#calendar-error').hidden = true;
@@ -557,6 +559,15 @@ dialog.addEventListener('close', () => {
   if (dialog.open) return;
   calendarItems = [];
   calendarList.replaceChildren();
+  const active = document.activeElement;
+  if (active && active !== document.body && active !== document.documentElement && !dialog.contains(active)) return;
+  // Chrome cannot restore focus to a button that the reminder list replaced.
+  const row = calendarReturnId ? $(`[data-reminder-id="${CSS.escape(calendarReturnId)}"]`) : null;
+  const target = calendarReturnId
+    ? row?.querySelector('details[open] [data-reminder-control="Calendar"]') ?? row?.querySelector('summary')
+    : exportCalendar.hidden ? null : exportCalendar;
+  if (target) target.focus();
+  else focusReminders();
 });
 
 setupThemes();

@@ -55,7 +55,7 @@ Run `npm run check` and `npm test`. The extension has no dependencies or build s
 - Upload `dist/hey-you.zip`. Keep `manifest.json` and `LICENSE` at the root of the ZIP.
 - Use the 128 px icon from `src/icon.png`. Use `dist/store/01-remember.png` and `dist/store/02-follow-through.png` for the listing screenshots.
 - Lead with the premise: **Hey You helps you remember to reach out. Set a reminder to ask how it went, call on a birthday, or keep a small promise. Hey You reminds you. You send the message or make the call.**
-- Host [PRIVACY.md](PRIVACY.md) on a public HTTPS page. Add its URL to the Privacy practices tab. Do not submit until the URL works without sign-in.
+- Use the [public privacy policy](https://github.com/Dauie/hey-you/blob/main/PRIVACY.md) in the Privacy practices tab. Verify that it shows the current policy without sign-in before submission.
 - State the single purpose: **Set and manage personal reminders for friends and family.**
 - Explain `storage` for local reminders and settings, `alarms` for due checks, and `notifications` for generic alerts.
 - Explain `activeTab` for the optional page link. It applies only after the user opens the extension from that page.
