@@ -162,6 +162,18 @@ test('Batch export puts selected events in one calendar without exposing private
   assert.equal(calendarEvents([birthday], false, now), calendarEvent(birthday, false, now));
 });
 
+test('Event titles and alerts omit forbidden controls but preserve valid TEXT', () => {
+  const controls = String.fromCharCode(...Array.from({ length: 32 }, (_, n) => n)
+    .filter((n) => ![9, 10, 13].includes(n)), 127);
+  const text = calendarEvent({ ...birthday, text: `Ask${controls}  Maya\t🌼\r\nabout Dad` });
+  for (const field of ['SUMMARY', 'DESCRIPTION']) {
+    assert.ok(text.includes(`\r\n${field}:Ask  Maya\t🌼\\nabout Dad\r\n`));
+  }
+  const empty = calendarEvent({ ...birthday, text: controls });
+  assert.match(empty, /SUMMARY:Personal reminder\r\n/);
+  assert.match(empty, /DESCRIPTION:Personal reminder\r\n/);
+});
+
 test('Calendar text cannot add fields and folds long Unicode lines', () => {
   const item = { ...birthday, text: '🌼'.repeat(30) + ', Maya;\nATTENDEE:other@example.com' };
   const calendar = calendarEvent(item, true);

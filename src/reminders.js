@@ -144,7 +144,11 @@ export function unchangedSelection(selected, current) {
 
 export const calendarEvent = (item, includeDetails, now) => calendarEvents([item], includeDetails, now);
 
-export const calendarTitle = (item, includeDetails) => includeDetails ? item.text : 'Personal reminder';
+export function calendarTitle(item, includeDetails) {
+  // RFC 5545 permits tabs and encodes line breaks as TEXT escapes.
+  const title = includeDetails ? item.text.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '') : '';
+  return title.trim() ? title : 'Personal reminder';
+}
 
 export function calendarEvents(items, includeDetails = true, now = new Date()) {
   return [
