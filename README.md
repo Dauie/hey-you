@@ -16,7 +16,7 @@ To keep reminders from the earlier prototype, reload the existing extension in C
 
 ## Interface language
 
-The Canadian pilot includes English and Canadian French. Chrome selects a bundled catalog from its interface language. French variants use Canadian French. Other unsupported languages use English. Hey You does not use the current page or your location to select a language.
+The pilot includes English, Canadian French, and Brazilian Portuguese (`pt-BR`). Chrome selects a bundled catalog from its interface language. French variants use Canadian French. Other unsupported languages use English. Hey You does not use the current page or your location to select a language.
 
 Changing the interface language does not translate your saved reminders or change their schedules. Calendar exports keep the saved text unless you choose a private title.
 
@@ -58,11 +58,12 @@ Run `npm run check` and `npm test`. The extension has no dependencies or build s
 
 ## Chrome Web Store release
 
-- Test the separate Canadian pilot package, `dist/hey-you-0.5.0-ca-pilot.zip`. The earlier `dist/hey-you.zip` does not contain the translations.
+- Test the three-language pilot package, `dist/hey-you-0.5.1-pilot.zip`. The earlier Canadian pilot does not include Brazilian Portuguese.
 - Keep `manifest.json`, `LICENSE`, and `_locales/` at the root of the pilot ZIP.
 - Use the 128 px icon from `src/icon.png`. Use `dist/store/01-remember.png` and `dist/store/02-follow-through.png` for the listing screenshots.
 - Lead with the premise: **Hey You helps you remember to reach out. Set a reminder to ask how it went, call on a birthday, or keep a small promise. Hey You reminds you. You send the message or make the call.**
 - For the French listing, use the matching screenshots in `dist/store/fr/`. The suggested copy is: **Pensez à prendre des nouvelles. Créez un rappel pour demander à quelqu’un comment s’est passée son entrevue, appeler pour un anniversaire ou tenir une petite promesse. Hey You vous le rappelle. C’est vous qui écrivez ou qui appelez.**
+- For the Brazilian Portuguese listing, use the screenshots in `dist/store/pt_BR/`. The suggested copy is: **Lembre de dar um alô. Crie um lembrete para perguntar como foi a entrevista, ligar no aniversário ou cumprir uma pequena promessa. O Hey You avisa na hora. Quem manda a mensagem ou faz a ligação é você.**
 - Use the [public privacy policy](https://github.com/Dauie/hey-you/blob/main/PRIVACY.md) in the Privacy practices tab. Verify that it shows the current policy without sign-in before submission.
 - State the single purpose: **Set and manage personal reminders for friends and family.**
 - Explain `storage` for local reminders and settings, `alarms` for due checks, and `notifications` for generic alerts.

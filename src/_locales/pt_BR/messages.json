@@ -1,0 +1,410 @@
+{
+  "actionName": {
+    "message": "$ACTION$: $TEXT$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "alertsNote": {
+    "message": "Mantenha o Chrome aberto e permita as notificações."
+  },
+  "alertsTitle": {
+    "message": "Alertas"
+  },
+  "appearance": {
+    "message": "Aparência"
+  },
+  "attachPage": {
+    "message": "Anexar a página atual"
+  },
+  "birthdayDate": {
+    "message": "Data do aniversário"
+  },
+  "birthdayPrep": {
+    "message": "Preparativos para o aniversário"
+  },
+  "birthdayPrompt": {
+    "message": "Quem faz aniversário?"
+  },
+  "calendarAction": {
+    "message": "Calendário"
+  },
+  "calendarAdd": {
+    "message": "Adicionar ao calendário"
+  },
+  "calendarBatch": {
+    "message": "Exportar eventos para o calendário"
+  },
+  "calendarImport": {
+    "message": "Importe o arquivo .ics para o seu calendário. Depois, confira os alertas dos eventos."
+  },
+  "calendarLegend": {
+    "message": "Título do evento"
+  },
+  "calendarNote": {
+    "message": "Para baixar um evento, abra o lembrete e selecione Calendário."
+  },
+  "calendarPrivacyNote": {
+    "message": "Quem tiver acesso ao seu calendário ou aos seus alertas poderá ver o título do evento."
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "cancelEdit": {
+    "message": "Cancelar alterações"
+  },
+  "captureTitle": {
+    "message": "Novo lembrete"
+  },
+  "catalogLanguage": {
+    "message": "pt-BR"
+  },
+  "changedElsewhere": {
+    "message": "Este lembrete mudou em outra janela. Abra o lembrete de novo antes de editar."
+  },
+  "changedSelection": {
+    "message": "Os lembretes mudaram. Confira sua seleção antes de baixar o arquivo."
+  },
+  "chooseDateTime": {
+    "message": "Escolher data e hora"
+  },
+  "chooseOtherTime": {
+    "message": "Escolher outro horário"
+  },
+  "chooseReminders": {
+    "message": "Escolher lembretes"
+  },
+  "clearSelection": {
+    "message": "Limpar seleção"
+  },
+  "darkThemes": {
+    "message": "Temas escuros"
+  },
+  "dateRangeError": {
+    "message": "Escolha uma data dentro do período permitido."
+  },
+  "dialogClose": {
+    "message": "Fechar"
+  },
+  "donate": {
+    "message": "Doar"
+  },
+  "donateAriaLabel": {
+    "message": "Doar pelo Ko-fi (abre em uma nova guia)"
+  },
+  "donateKofi": {
+    "message": "Doar pelo Ko-fi"
+  },
+  "doneAction": {
+    "message": "Feito"
+  },
+  "downloadIcs": {
+    "message": "Baixar .ics"
+  },
+  "downloadedOne": {
+    "message": "Evento do calendário baixado."
+  },
+  "downloadedOther": {
+    "message": "$COUNT$ eventos do calendário baixados.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "editAction": {
+    "message": "Editar"
+  },
+  "editReminder": {
+    "message": "Editar lembrete"
+  },
+  "emptyMessage": {
+    "message": "Você ainda não tem lembretes."
+  },
+  "eventPreview": {
+    "message": "Título do evento: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "eventTitleLabel": {
+    "message": "Texto do lembrete"
+  },
+  "exampleName": {
+    "message": "Maya"
+  },
+  "exportCalendar": {
+    "message": "Exportar para o calendário"
+  },
+  "exportFailure": {
+    "message": "Não foi possível baixar o arquivo do calendário. Tente de novo."
+  },
+  "exportRange": {
+    "message": "A data de um evento está fora do período permitido. Altere a data ou desmarque o evento."
+  },
+  "extDescription": {
+    "message": "Lembre de perguntar como foi, ligar no aniversário ou cumprir uma pequena promessa."
+  },
+  "firstEventPreview": {
+    "message": "Primeiro evento: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "followExample": {
+    "message": "Perguntar à Maya como foi a entrevista"
+  },
+  "followUp": {
+    "message": "Contato"
+  },
+  "generalError": {
+    "message": "Não deu certo. Tente de novo."
+  },
+  "inAWeek": {
+    "message": "Daqui a uma semana"
+  },
+  "keepPage": {
+    "message": "Manter a página anexada"
+  },
+  "kindBirthday": {
+    "message": "Aniversário"
+  },
+  "kindFollow": {
+    "message": "Entrar em contato"
+  },
+  "kindPromise": {
+    "message": "Cumprir uma promessa"
+  },
+  "laterAction": {
+    "message": "Mais tarde"
+  },
+  "lightThemes": {
+    "message": "Temas claros"
+  },
+  "listTitle": {
+    "message": "Próximos lembretes"
+  },
+  "markedDone": {
+    "message": "Lembrete concluído."
+  },
+  "motionLabel": {
+    "message": "Animar o Bedhead uma vez na hora do lembrete"
+  },
+  "movedLater": {
+    "message": "Lembrete adiado por um dia."
+  },
+  "newDateLabel": {
+    "message": "Data do lembrete"
+  },
+  "noExport": {
+    "message": "Não há mais lembretes para exportar. Selecione Cancelar."
+  },
+  "noticeOne": {
+    "message": "Você tem um lembrete pessoal."
+  },
+  "noticeOther": {
+    "message": "Você tem lembretes pessoais."
+  },
+  "openPage": {
+    "message": "Abrir a página anexada"
+  },
+  "personalReminder": {
+    "message": "Lembrete pessoal"
+  },
+  "planBirthday": {
+    "message": "Fazer planos para o aniversário de $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "prepLabel": {
+    "message": "Me lembrar uma semana antes para fazer planos ou enviar um cartão"
+  },
+  "privacyNote": {
+    "message": "O Hey You salva suas anotações neste perfil. O arquivo do calendário inclui o texto do lembrete, a menos que você escolha Lembrete pessoal."
+  },
+  "privacyNoteFooter": {
+    "message": "Anotações privadas · Salvas neste dispositivo"
+  },
+  "privacyTitle": {
+    "message": "Privacidade"
+  },
+  "promise": {
+    "message": "Promessa"
+  },
+  "promiseExample": {
+    "message": "Mandar a receita da sopa para o meu pai"
+  },
+  "quickDatesAria": {
+    "message": "Datas sugeridas"
+  },
+  "readyTitle": {
+    "message": "Para agora"
+  },
+  "reminderCountOne": {
+    "message": "$COUNT$ lembrete",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderCountOther": {
+    "message": "$COUNT$ lembretes",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderPrompt": {
+    "message": "Do que você quer se lembrar?"
+  },
+  "reminderTypeAria": {
+    "message": "Tipo de lembrete"
+  },
+  "removeYearly": {
+    "message": "Excluir lembrete anual"
+  },
+  "removedEditing": {
+    "message": "Este lembrete foi excluído em outra janela. Copie o texto que quiser guardar e selecione Cancelar alterações."
+  },
+  "removedElsewhere": {
+    "message": "Este lembrete foi excluído em outra janela."
+  },
+  "removedYearly": {
+    "message": "Lembrete anual excluído."
+  },
+  "saveChanges": {
+    "message": "Salvar alterações"
+  },
+  "saveReminder": {
+    "message": "Me lembrar"
+  },
+  "saved": {
+    "message": "Lembrete salvo."
+  },
+  "selectAll": {
+    "message": "Selecionar tudo"
+  },
+  "selectedCount": {
+    "message": "Seleção: $COUNT$ de $TOTAL$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "settings": {
+    "message": "Configurações"
+  },
+  "settingsError": {
+    "message": "Não foi possível salvar a configuração. Tente de novo."
+  },
+  "skipAction": {
+    "message": "Dispensar"
+  },
+  "skipYear": {
+    "message": "Pular este ano"
+  },
+  "skippedYear": {
+    "message": "O lembrete anual foi dispensado só neste ano."
+  },
+  "skipped": {
+    "message": "Lembrete dispensado."
+  },
+  "skippedTime": {
+    "message": "Devido à mudança de horário, esse horário não existe na data de um dos lembretes. Escolha outro horário."
+  },
+  "supportByline": {
+    "message": "Feito com carinho pela Marching Bear Labs."
+  },
+  "supportTitle": {
+    "message": "Gratuito e de código aberto"
+  },
+  "theme_after_hours": {
+    "message": "Após o expediente"
+  },
+  "theme_darkroom": {
+    "message": "Câmara escura"
+  },
+  "theme_day_shift": {
+    "message": "Turno diurno"
+  },
+  "theme_ember": {
+    "message": "Brasa"
+  },
+  "theme_lemon_ink": {
+    "message": "Tinta de limão"
+  },
+  "theme_low_tide": {
+    "message": "Maré baixa"
+  },
+  "theme_rosewood": {
+    "message": "Jacarandá"
+  },
+  "theme_tidepool": {
+    "message": "Poça de maré"
+  },
+  "timeLabel": {
+    "message": "Hora"
+  },
+  "today": {
+    "message": "Hoje"
+  },
+  "tomorrow": {
+    "message": "Amanhã"
+  },
+  "toolbarReadyOne": {
+    "message": "Hey You: $COUNT$ lembrete para agora",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toolbarReadyOther": {
+    "message": "Hey You: $COUNT$ lembretes para agora",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "unreadableError": {
+    "message": "O Hey You não conseguiu ler alguns lembretes. Eles não foram excluídos."
+  },
+  "viewSource": {
+    "message": "Ver código-fonte"
+  },
+  "wishBirthday": {
+    "message": "Desejar feliz aniversário para $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "yearlyDate": {
+    "message": "$DATE$ · Anual",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  }
+}
