@@ -144,7 +144,9 @@ export function unchangedSelection(selected, current) {
 
 export const calendarEvent = (item, includeDetails, now) => calendarEvents([item], includeDetails, now);
 
-export function calendarEvents(items, includeDetails = false, now = new Date()) {
+export const calendarTitle = (item, includeDetails) => includeDetails ? item.text : 'Personal reminder';
+
+export function calendarEvents(items, includeDetails = true, now = new Date()) {
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hey You//Reminder//EN',
     ...items.flatMap((item) => calendarEntry(item, includeDetails, now)),
@@ -154,7 +156,7 @@ export function calendarEvents(items, includeDetails = false, now = new Date()) 
 
 function calendarEntry(item, includeDetails, now) {
   const start = dueAt(item);
-  const summary = includeDetails ? item.text : 'Personal reminder';
+  const summary = calendarTitle(item, includeDetails);
   return [
     'BEGIN:VEVENT', `UID:${item.id}-${stamp(start)}@thought-of-you.local`,
     `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(start)}`, 'DURATION:PT10M',

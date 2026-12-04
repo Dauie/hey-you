@@ -34,7 +34,7 @@ To make an optional donation, open [Ko-fi](https://ko-fi.com/marchingbear) from 
 - **Later** moves a reminder one day forward. **Let it go** skips a reminder and keeps future yearly reminders.
 - **Calendar** downloads one event. **Export calendar** lets you choose several reminders and download one `.ics` file.
 - Each birthday exports as one event, not a recurring series. Check event alerts after you import the file.
-- Calendar events use the title **Personal reminder** unless you choose to include the reminder text. They never include the attached link.
+- Calendar events use the reminder text as the title. Choose **Personal reminder** to keep the text out of the file and its alerts. Exports never include the attached link.
 
 ## Privacy and delivery
 

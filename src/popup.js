@@ -1,5 +1,5 @@
 import {
-  calendarEvents, complete, dueAt, dueKey, editSchedule, itemKey, localDate, reminders,
+  calendarEvents, calendarTitle, complete, dueAt, dueKey, editSchedule, itemKey, localDate, reminders,
   safePage, sameReminder, scheduledBirthday, scheduleTimeExists, sentKey, shiftDays,
   unchangedSelection, validDate, validReminder, validTime, withReminderLock,
 } from './reminders.js';
@@ -434,7 +434,11 @@ function selectedCalendarItems() {
 }
 
 function updateCalendarCount() {
-  const count = selectedCalendarItems().length;
+  const selected = selectedCalendarItems();
+  const count = selected.length;
+  const preview = $('#title-preview');
+  preview.hidden = !count;
+  preview.textContent = count ? `${count > 1 ? 'First event' : 'Event title'}: ${calendarTitle(selected[0], $('#details').checked)}` : '';
   $('#calendar-count').textContent = `${count} of ${calendarItems.length} selected`;
   calendarDownload.disabled = count === 0 || calendarPending === calendarItems;
 }
@@ -464,13 +468,13 @@ function fillCalendar(items, batch, checked = new Set()) {
       calendarList.append(li);
     }
   }
-  $('#details').checked = false;
   updateCalendarCount();
   calendarList.scrollTop = 0;
 }
 
 function openCalendar(items, batch = false) {
   if (!items.length || dialog.open) return;
+  $('#details').checked = true;
   fillCalendar(items, batch);
   $('#calendar-error').hidden = true;
   dialog.showModal();
@@ -485,6 +489,7 @@ function calendarError(message) {
 
 exportCalendar.addEventListener('click', () => run(async () => openCalendar((await loadReminders()).items, true)));
 calendarList.addEventListener('change', updateCalendarCount);
+$('#calendar-titles').addEventListener('change', updateCalendarCount);
 for (const [selector, checked] of [['#calendar-all', true], ['#calendar-clear', false]]) {
   $(selector).addEventListener('click', () => {
     for (const checkbox of calendarList.querySelectorAll('input')) checkbox.checked = checked;
@@ -525,6 +530,7 @@ dialog.querySelector('form').addEventListener('submit', async (event) => {
       if (unchanged.length !== selected.length) {
         const choices = $('#calendar-picker').hidden ? current : (await loadReminders()).items;
         if (!stillSelected()) return;
+        $('#private-title').checked = true;
         fillCalendar(choices, true, new Set(unchanged.map((item) => item.id)));
         calendarError(choices.length ? 'The reminders changed. Review your selection before downloading.'
           : 'No reminders remain to export. Select Cancel.');

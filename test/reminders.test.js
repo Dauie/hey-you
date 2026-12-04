@@ -135,11 +135,12 @@ test('Local day arithmetic crosses daylight saving changes', () => {
   assert.equal(shiftDays('2027-11-07', -1), '2027-11-06');
 });
 
-test('Calendar handoff leaves out text and attached URLs by default', () => {
+test('Default event titles and alerts use the reminder text, never the attached URL', () => {
   const text = calendarEvent(birthday);
-  assert.match(text, /SUMMARY:Personal reminder\r\n/);
+  assert.match(text, /SUMMARY:Plan for Maya’s birthday\r\n/);
+  assert.match(text, /DESCRIPTION:Plan for Maya’s birthday\r\n/);
   assert.match(text, /BEGIN:VALARM\r\n/);
-  assert.doesNotMatch(text, /Maya|https:|RRULE/);
+  assert.doesNotMatch(text, /https:|RRULE/);
   assert.ok(text.endsWith('END:VCALENDAR\r\n'));
 });
 
@@ -154,7 +155,7 @@ test('Batch export puts selected events in one calendar without exposing private
   assert.match(text, /UID:123-/);
   assert.match(text, /UID:456-/);
   assert.doesNotMatch(text, /Maya|Call Dad|https:|RRULE/);
-  const detailed = calendarEvents([birthday, follow], true, now);
+  const detailed = calendarEvents([birthday, follow], undefined, now);
   assert.match(detailed, /SUMMARY:Plan for Maya’s birthday/);
   assert.match(detailed, /SUMMARY:Call Dad/);
   assert.doesNotMatch(detailed, /https:|RRULE/);

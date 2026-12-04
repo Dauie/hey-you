@@ -119,7 +119,15 @@
         <ul id="calendar-list"></ul>
       </section>
       <p id="calendar-error" class="error" role="alert" hidden></p>
-      <label class="check"><input id="details" type="checkbox"> Include reminder text in the export</label>
+      <fieldset id="calendar-titles" aria-describedby="title-privacy">
+        <legend>Calendar title</legend>
+        <div class="actions">
+          <label class="check"><input id="details" name="calendar-title-mode" type="radio" checked> Reminder text</label>
+          <label class="check"><input id="private-title" name="calendar-title-mode" type="radio"> Personal reminder</label>
+        </div>
+        <p id="title-preview" hidden></p>
+        <p id="title-privacy">People who can see your calendar or alerts may see the event title.</p>
+      </fieldset>
       <div class="actions"><button id="calendar-cancel" type="button">Cancel</button><button id="calendar-download" type="submit" class="primary">Download .ics</button></div>
     </form>
   </dialog>
