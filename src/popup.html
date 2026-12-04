@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hey You</title>
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div class="brand"><h1>Hey You</h1><img src="bedhead.svg" width="35" height="32" alt=""></div>
+      <div class="header-actions">
+        <button class="header-button" id="export-calendar" type="button" aria-haspopup="dialog" hidden>Export calendar</button>
+        <button class="header-button settings-button" id="open-settings" type="button" aria-label="Settings" aria-haspopup="dialog" title="Settings">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="19" cy="12" r="1.65"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="content">
+    <section id="ready" aria-labelledby="ready-title" hidden>
+      <div class="list-header"><h2 id="ready-title" tabindex="-1">Ready now</h2><span id="ready-count"></span></div>
+      <ul id="ready-list"></ul>
+    </section>
+    <section aria-labelledby="capture-title" class="capture">
+      <form id="capture">
+        <div class="capture-heading">
+          <h2 id="capture-title">New reminder</h2>
+          <select name="kind" aria-label="Reminder type">
+            <option value="follow">Follow up</option>
+            <option value="birthday">Birthday</option>
+            <option value="promise">Keep a promise</option>
+          </select>
+        </div>
+        <label id="text-label" class="sr-only" for="text">What do you want to remember?</label>
+        <input type="text" id="text" maxlength="180" required placeholder="Ask Maya how the interview went">
+        <div class="schedule">
+          <button id="schedule-toggle" type="button" aria-controls="schedule-fields" aria-expanded="false">Choose date and time</button>
+          <div class="form-actions">
+            <button type="button" id="cancel-edit" hidden>Cancel changes</button>
+            <button class="primary" type="submit" id="save">Remind me</button>
+          </div>
+        </div>
+        <div id="schedule-fields" hidden>
+          <div class="date-row">
+            <label><span id="date-label">Remind me on</span><input type="date" id="date" min="0001-01-01" max="9999-12-31" required></label>
+            <label>Time<input type="time" id="time" required value="18:00"></label>
+          </div>
+          <div class="quick" id="quick" aria-label="Suggested dates">
+            <button type="button" data-days="0">Today</button>
+            <button type="button" data-days="1">Tomorrow</button>
+            <button type="button" data-days="7">In a week</button>
+          </div>
+          <label class="check" id="prep-row" hidden><input type="checkbox" id="prep"> Remind me a week early to plan or send a card</label>
+          <label class="check" id="link-row" hidden><input type="checkbox" id="link"> <span id="link-label">Attach the current page</span></label>
+        </div>
+      </form>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="unreadable" class="error" role="status" hidden>Hey You could not read some reminders. It did not remove them.</p>
+    <section id="upcoming" aria-labelledby="list-title">
+      <div class="list-header"><h2 id="list-title" tabindex="-1">Coming up</h2><span id="reminder-count" hidden></span></div>
+      <div id="empty" class="empty" hidden>
+        <img src="bedhead-empty.svg" width="184" height="102" alt="">
+        <p>No reminders yet.</p>
+      </div>
+      <ul id="list"></ul>
+    </section>
+    <p id="status" class="sr-only" role="status"></p>
+    </div>
+    <footer>
+      <span>Private notes · Saved on this device</span>
+      <a class="footer-donate" href="https://ko-fi.com/marchingbear" target="_blank" rel="noreferrer" aria-label="Donate with Ko-fi (opens in a new tab)">
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 14C6.7 12.8 2 9.4 2 5.9 2 2.7 6 1.8 8 4.6 10 1.8 14 2.7 14 5.9c0 3.5-4.7 6.9-6 8.1Z"/></svg>
+        Donate
+      </a>
+    </footer>
+  </main>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <div class="dialog-header"><h2 id="settings-title">Settings</h2><button type="submit" autofocus>Close</button></div>
+      <section aria-labelledby="appearance-title">
+        <h3 id="appearance-title">Appearance</h3>
+        <fieldset id="light-themes" class="theme-group"><legend>Light themes</legend></fieldset>
+        <fieldset id="dark-themes" class="theme-group"><legend>Dark themes</legend></fieldset>
+        <label class="check motion-setting"><input id="toolbar-motion" type="checkbox" checked> Animate Bedhead once when a reminder is due</label>
+        <p id="settings-error" class="error" role="alert" hidden>Could not save your setting. Try again.</p>
+      </section>
+      <section class="support-card" aria-labelledby="support-title">
+        <img src="bedhead.svg" width="37" height="34" alt="">
+        <div>
+          <h3 id="support-title">A little love for Hey You</h3>
+          <p>Help Marching Bear Labs make more small tools.</p>
+        </div>
+        <a href="https://ko-fi.com/marchingbear" target="_blank" rel="noreferrer">Donate with Ko-fi</a>
+      </section>
+      <dl class="settings-notes">
+        <div><dt>Alerts</dt><dd>Keep Chrome running and allow notifications.</dd></div>
+        <div><dt>Calendar</dt><dd>Use Calendar on a reminder to download an event.</dd></div>
+        <div><dt>Privacy</dt><dd>Your notes stay in this Chrome profile. You send the messages.</dd></div>
+      </dl>
+    </form>
+  </dialog>
+  <dialog id="calendar" aria-labelledby="calendar-title">
+    <form method="dialog">
+      <h2 id="calendar-title">Add to a calendar</h2>
+      <p>Import the .ics file into your calendar. Check the event alerts after import.</p>
+      <section id="calendar-picker" aria-labelledby="calendar-picker-title" hidden>
+        <h3 id="calendar-picker-title">Choose reminders</h3>
+        <div class="quick calendar-controls">
+          <button type="button" id="calendar-all">Select all</button>
+          <button type="button" id="calendar-clear">Clear</button>
+          <span id="calendar-count" role="status"></span>
+        </div>
+        <ul id="calendar-list"></ul>
+      </section>
+      <label class="check"><input id="details" type="checkbox"> Include reminder text in the export</label>
+      <div class="actions"><button value="cancel">Cancel</button><button id="calendar-download" class="primary" value="download">Download .ics</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

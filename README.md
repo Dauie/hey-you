@@ -1,0 +1,61 @@
+# Hey You
+
+Remember to ask how it went, call on a birthday, or keep a small promise.
+
+## Try it in Chrome
+
+1. Open `chrome://extensions`.
+2. Turn on Developer mode.
+3. Select **Load unpacked**.
+4. Select this project's `src/` folder.
+5. Open **Hey You** from the Extensions menu. You can also use Alt+Shift+Y if Chrome assigns the shortcut.
+
+To keep reminders from the earlier prototype, reload the existing extension in Chrome. Do not remove it first.
+
+## Appearance
+
+Open **Settings** in the popup to choose a theme or turn off toolbar motion. Chrome saves these choices in the current profile.
+
+- Light: Day Shift (default), Tidepool, Rosewood, and Lemon Ink.
+- Dark: After Hours, Darkroom, Low Tide, and Ember.
+
+To make an optional donation, open [Ko-fi](https://ko-fi.com/marchingbear) from the popup footer or **Settings**. Donations do not change any features.
+
+## How it works
+
+- Write what you want to do. Pick a date and time.
+- Select **Attach the current page** if you want to save a link with the reminder.
+- For a birthday, you can also set a yearly reminder one week early.
+- Bedhead perks up once when a reminder is due. The toolbar keeps a still icon and the due count. It does not repeat the motion for missed reminders.
+- **Ready now** shows due reminders first, with **Done** and **Later** available directly. Click a notification to open the due reminder or the list.
+- **Later** moves a reminder one day forward. **Let it go** skips a reminder and keeps future yearly reminders.
+- **Calendar** downloads one event. **Export calendar** lets you choose several reminders and download one `.ics` file.
+- Each birthday exports as one event, not a recurring series. Check event alerts after you import the file.
+- Calendar events use the title **Personal reminder** unless you choose to include the reminder text. They never include the attached link.
+
+## Privacy and delivery
+
+See the [privacy policy](PRIVACY.md) for what Hey You saves and shares.
+
+Chrome must run to deliver a browser reminder. Hey You checks for missed reminders when Chrome starts. Notification settings can block alerts. **Ready now** still shows reminders that are due.
+
+An imported calendar event is a separate copy. Changes in the extension do not change the copy. Your calendar provider can store event details if you import them.
+
+Uninstalling the extension removes its browser data. Hey You does not back up or sync reminders.
+
+## Check
+
+Run `npm run check` and `npm test`. The extension has no dependencies or build step.
+
+## Chrome Web Store release
+
+- Upload `dist/hey-you.zip`. Keep `manifest.json` at the root of the ZIP.
+- Use the 128 px icon from `src/icon.png`. Use `dist/store/01-remember.png` and `dist/store/02-follow-through.png` for the listing screenshots.
+- Lead with the premise: **Hey You helps you remember to reach out. Set a reminder to ask how it went, call on a birthday, or keep a small promise. Hey You reminds you. You send the message or make the call.**
+- Host [PRIVACY.md](PRIVACY.md) on a public HTTPS page. Add its URL to the Privacy practices tab. Do not submit until the URL works without sign-in.
+- State the single purpose: **Set and manage personal reminders for friends and family.**
+- Explain `storage` for local reminders and settings, `alarms` for due checks, and `notifications` for generic alerts.
+- Explain `activeTab` for the optional page link. It applies only after the user opens the extension from that page.
+- Declare no remote code. Match the data disclosures to the privacy policy.
+- Test a timed alert after Chrome restarts. Verify a phone alert after you import an event into a synced calendar.
+- Get release approval before you submit the listing.

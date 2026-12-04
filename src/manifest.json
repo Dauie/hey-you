@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "Hey You",
+  "version": "0.4.1",
+  "description": "Remember to ask how it went, call on a birthday, or keep a small promise.",
+  "permissions": ["storage", "alarms", "notifications", "activeTab"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Hey You", "default_icon": { "16": "icon-16.png", "32": "icon-32.png" } },
+  "icons": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon.png" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+Y" } } }
+}

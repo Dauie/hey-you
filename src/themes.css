@@ -1,0 +1,56 @@
+:root,
+[data-theme="day-shift"] {
+  color-scheme: light;
+  --header: #fcf6e9; --headink: #29211e; --base: #fffbf4; --ink: #29211e; --stroke: #e5d9cd; --menuline: #d1bfb1;
+  --entry: #fffefa; --muted: #61534d; --action: #ad3821; --actionink: #fff; --badge: #fbe0c9; --badgeink: #703321;
+  --rule: transparent;
+}
+
+[data-theme="tidepool"] {
+  color-scheme: light;
+  --header: #f3f7f6; --headink: #173431; --base: #fff; --ink: #19322e; --stroke: #d6e3df; --menuline: #b2c7c2;
+  --entry: #f4f8f7; --muted: #3d5852; --action: #14645d; --actionink: #fff; --badge: #e3efed; --badgeink: #19534b;
+  --rule: #14645d;
+}
+
+[data-theme="rosewood"] {
+  color-scheme: light;
+  --header: #fff; --headink: #6e203e; --base: #fff; --ink: #2d222a; --stroke: #e3dbe1; --menuline: #d4bcc9;
+  --entry: #faf8fa; --muted: #594a55; --action: #761f42; --actionink: #fff; --badge: #f3eaf0; --badgeink: #672744;
+  --rule: #a56079;
+}
+
+[data-theme="lemon-ink"] {
+  color-scheme: light;
+  --header: #ffde62; --headink: #292619; --base: #fffefa; --ink: #292619; --stroke: #e5e0cc; --menuline: #7d651e;
+  --entry: #fffdf3; --muted: #5f5942; --action: #272617; --actionink: #fff5c4; --badge: #fff0a9; --badgeink: #452e12;
+  --rule: transparent;
+}
+
+[data-theme="after-hours"] {
+  color-scheme: dark;
+  --header: #423451; --headink: #f7efff; --base: #272032; --ink: #f7efff; --stroke: #574961; --menuline: #685976;
+  --entry: #352941; --muted: #d8cce5; --action: #e4c7fc; --actionink: #30203c; --badge: #423451; --badgeink: #f7efff;
+  --rule: transparent;
+}
+
+[data-theme="darkroom"] {
+  color-scheme: dark;
+  --header: #252a25; --headink: #fbf7e8; --base: #1b1f1c; --ink: #f6f3e8; --stroke: #475047; --menuline: #778375;
+  --entry: #282e28; --muted: #ced0c2; --action: #d8ee8a; --actionink: #202713; --badge: #3b4932; --badgeink: #e3f4b4;
+  --rule: transparent;
+}
+
+[data-theme="low-tide"] {
+  color-scheme: dark;
+  --header: #1d3941; --headink: #e8faf8; --base: #142830; --ink: #eefbfc; --stroke: #39555e; --menuline: #63858e;
+  --entry: #203941; --muted: #bbd7db; --action: #9ae5df; --actionink: #153b40; --badge: #264b55; --badgeink: #b3ece7;
+  --rule: transparent;
+}
+
+[data-theme="ember"] {
+  color-scheme: dark;
+  --header: #432e2a; --headink: #fff1e6; --base: #30221f; --ink: #fff0e7; --stroke: #624945; --menuline: #8d6d65;
+  --entry: #3d2b28; --muted: #e4cbc1; --action: #ffbd91; --actionink: #40251d; --badge: #583a31; --badgeink: #ffdfce;
+  --rule: transparent;
+}
