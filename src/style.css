@@ -107,7 +107,9 @@ dialog::backdrop { background: #17212d88; }
 .support-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 8px; padding: 10px; margin-top: 3px; border: 1px solid var(--stroke); border-radius: 10px; background: var(--entry); }
 #settings .support-card h3 { margin-top: 0; }
 .support-card p { font-size: 11px; }
-.support-card a { grid-column: 2; justify-self: start; padding: 5px 8px; border: 1px solid var(--stroke); border-radius: 7px; background: var(--badge); color: var(--badgeink); font-size: 11px; font-weight: 700; }
+.support-links { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+.support-links a { padding: 5px 8px; border: 1px solid var(--stroke); border-radius: 7px; color: var(--badgeink); font-size: 11px; font-weight: 700; }
+.support-links a + a { background: var(--badge); }
 .settings-notes { display: grid; gap: 6px; margin: 3px 0 0; font-size: 11px; }
 .settings-notes div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 6px; }
 .settings-notes dt { font-weight: 700; }
