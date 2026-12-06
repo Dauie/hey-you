@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "120",
   "name": "Hey You",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "permissions": ["storage", "alarms", "notifications", "activeTab"],

@@ -16,13 +16,13 @@ To keep reminders from the earlier prototype, reload the existing extension in C
 
 ## Interface language
 
-The pilot includes English, Canadian French, and Brazilian Portuguese (`pt-BR`). Chrome selects a bundled catalog from its interface language. French variants use Canadian French. Other unsupported languages use English. Hey You does not use the current page or your location to select a language.
+The pilot includes English, Canadian French, and Brazilian Portuguese (`pt-BR`). The browser selects a bundled catalog from its interface language. French variants use Canadian French. Other unsupported languages use English. Hey You does not use the current page or your location to select a language.
 
 Changing the interface language does not translate your saved reminders or change their schedules. Calendar exports keep the saved text unless you choose a private title.
 
 ## Appearance
 
-Open **Settings** in the popup to choose a theme or turn off toolbar motion. Chrome saves these choices in the current profile.
+Open **Settings** in the popup to choose a theme or turn off toolbar motion. The browser saves these choices in the current profile.
 
 - Light: Day Shift (default), Tidepool, Rosewood, and Lemon Ink.
 - Dark: After Hours, Darkroom, Low Tide, and Ember.
@@ -32,7 +32,7 @@ To make an optional donation, open [Ko-fi](https://ko-fi.com/marchingbear) from 
 ## How it works
 
 - Write what you want to do. Pick a date and time. If the clock skips that time, choose another time. If the clock repeats it, Hey You uses the first occurrence.
-- When **Later** or an annual recurrence moves an existing reminder into a clock gap, Chrome moves that occurrence forward by the gap.
+- When **Later** or an annual recurrence moves an existing reminder into a clock gap, the browser moves that occurrence forward by the gap.
 - Select **Attach the current page** if you want to save a link with the reminder.
 - For a birthday, you can also set a yearly reminder one week early.
 - Bedhead perks up once when a reminder is due. The toolbar keeps a still icon and the due count. It does not repeat the motion for missed reminders.
@@ -46,7 +46,7 @@ To make an optional donation, open [Ko-fi](https://ko-fi.com/marchingbear) from 
 
 See the [privacy policy](PRIVACY.md) for what Hey You saves and shares.
 
-Chrome must run to deliver a browser reminder. Hey You checks for missed reminders when Chrome starts. Notification settings can block alerts. **Ready now** still shows reminders that are due.
+Keep the browser running to receive reminder notifications. Hey You checks for missed reminders when the browser starts. Notification settings can block alerts. **Ready now** still shows reminders that are due.
 
 An imported calendar event is a separate copy. Changes in the extension do not change the copy. Your calendar provider can store event details if you import them.
 
@@ -55,6 +55,27 @@ Uninstalling the extension removes its browser data. Hey You does not back up or
 ## Check
 
 Run `npm run check` and `npm test`. The extension has no dependencies or build step.
+
+## Firefox Add-ons and Opera Add-ons (desktop)
+
+Run `python tools/package_stores.py` from this checkout. The packager uses Python 3 and its standard library. It does not sign, upload, or change the Chrome pilot ZIP.
+
+| Store | Local package | Test installation |
+| --- | --- | --- |
+| [Firefox Add-ons](https://addons.mozilla.org/developers/) | `dist/hey-you-0.5.2-firefox.zip` | In Firefox 142 or later, open `about:debugging#/runtime/this-firefox`. Select **Load Temporary Add-on** and choose the ZIP. |
+| [Opera Add-ons](https://addons.opera.com/developer/) | `dist/hey-you-0.5.2-opera.zip` | Extract the ZIP. Enable developer mode in `opera://extensions`. Select **Load unpacked** and choose the folder that contains `manifest.json`. |
+
+Firefox uses the same background module in an event page. Opera uses a service worker. Both packages have the same interface, permissions and reminder storage format. Each browser keeps its own reminders.
+
+- **Listing:** Use the name **Hey You** and the existing English, French and Brazilian Portuguese copy below. AMO category: **Alerts & Updates**. Opera category: **Productivity**. Use the included MIT license.
+- **Media:** Use the 128 px Bedhead icon. Use Firefox captures for AMO. Use the 612 × 408 Opera captures for Opera Add-ons.
+- **Review notes:** No account or credentials are required. Save a reminder for a minute from now. Keep the browser open. Check the due badge and the generic notification.
+- Open **Ready now**. Select **Later** to move a reminder forward one day. Use **Calendar** to preview and download a named or private event. Exports omit the attached link.
+- **Privacy:** The Firefox manifest declares no required data collection. Storage is local. Calendar downloads and external navigation require a user action. Review [PRIVACY.md](PRIVACY.md) before completing either store form.
+- **Verification:** On Windows, the Firefox 142 and Opera 141 toolbar popups were tested in English, Canadian French, and Brazilian Portuguese. Firefox delivered a timed reminder with all extension views closed. The Firefox package passed `web-ext lint --warnings-as-errors`.
+- **Signing:** Keep the Firefox ID `hey-you@marchingbearlabs` for updates. Submit to AMO as a listed desktop extension only after approval. Mozilla signs approved releases. A temporary installation does not persist across restarts.
+- If Opera requests a packed CRX, use Opera’s [Pack extension](https://help.opera.com/en/extensions/basics/) on the extracted folder. Keep the publisher’s private key outside the extension and source repository. Do not rename a ZIP to CRX.
+- Verify the public privacy policy shows the current browser-neutral text. Provide the publisher contact and confirm the store terms yourself. Do not submit without release approval.
 
 ## Chrome Web Store release
 

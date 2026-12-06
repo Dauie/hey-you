@@ -4,11 +4,11 @@ Marching Bear Labs makes Hey You. You do not need an account. Hey You does not s
 
 ## Data on your device
 
-Hey You saves reminder text, birthday names and dates, reminder times, snoozes, optional page links, and settings in your Chrome profile. It uses this data on your device to show reminders and check when they are due. Hey You does not sync reminders between devices or send them to Marching Bear Labs. It does not sell reminder data or use it for advertising.
+Hey You saves reminder text, birthday names and dates, reminder times, snoozes, optional page links, and settings in your browser profile. It uses this data on your device to show reminders and check when they are due. Hey You does not sync reminders between devices or send them to Marching Bear Labs. It does not sell reminder data or use it for advertising.
 
-When you open Hey You on a web page, Chrome can give it access to that tab’s address. Hey You reads the address to offer **Attach the current page**. It saves the full web address only if you select that option and save the reminder. This can include information after `?` or `#` in the address. Hey You does not read browsing history, page content, contacts, or messages.
+When you open Hey You on a web page, your browser can give it access to that tab’s address. Hey You reads the address to offer **Attach the current page**. It saves the full web address only if you select that option and save the reminder. This can include information after `?` or `#` in the address. Hey You does not read browsing history, page content, contacts, or messages.
 
-Hey You keeps a local record of which alerts it sent. It also uses temporary reminder identifiers and schedule information to manage alert retries and toolbar motion during the browser session. The toolbar shows how many reminders are due. Chrome notifications do not include reminder text, names, or attached links.
+Hey You keeps a local record of which alerts it sent. It also uses temporary reminder identifiers and schedule information to manage alert retries and toolbar motion during the browser session. The toolbar shows how many reminders are due. Browser notifications do not include reminder text, names, or attached links.
 
 ## Files and external sites
 
@@ -22,4 +22,4 @@ If you open an attached link, your browser visits the saved address. **View sour
 
 One-time reminders do not expire when their due date passes. Select **Done** or **Let it go** to remove one. Completing a birthday reminder moves it to a future year. Select **Remove yearly reminder** to stop that reminder. If you created a week-early reminder, remove it separately.
 
-Uninstall Hey You to remove its data from that Chrome profile. Delete downloaded files and imported calendar events separately.
+Uninstall Hey You to remove its data from that browser profile. Delete downloaded files and imported calendar events separately.

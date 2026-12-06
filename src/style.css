@@ -3,6 +3,7 @@
 :root { --gutter: 22px; --reminder-indent: 46px; --field-line: color-mix(in srgb, var(--muted) 76%, var(--entry)); width: 456px; font: 14px/1.4 'Segoe UI', system-ui, sans-serif; }
 :root[data-view="page"] { width: auto; }
 body { margin: 0; color: var(--ink); background: var(--base); }
+:root:not([data-view="page"]) body { width: 456px; }
 main { min-height: 414px; display: flex; flex-direction: column; }
 :root:not([data-view="page"]) main { max-height: 600px; overflow: auto; }
 [data-view="page"] main { width: min(100%, 456px); margin: auto; }

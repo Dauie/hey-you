@@ -3,6 +3,7 @@ import {
   safePage, sameReminder, scheduledBirthday, scheduleTimeExists, sentKey, shiftDays,
   unchangedSelection, validDate, validReminder, validTime, withReminderLock,
 } from './reminders.js';
+import { extension } from './browser.js';
 import { normalizeTheme, THEMES, THEME_KEY } from './themes.js';
 import { motionEnabled, MOTION_KEY } from './toolbar.js';
 
@@ -118,7 +119,7 @@ async function saveItems(items, expected) {
   await withReminderLock(async () => {
     if (expected) {
       const key = itemKey(expected.id);
-      const stored = (await chrome.storage.local.get(key))[key];
+      const stored = (await extension.storage.local.get(key))[key];
       if (!stored) {
         throw new ReminderInputError(editing?.id === expected.id
           ? msg('removedEditing')
@@ -128,8 +129,8 @@ async function saveItems(items, expected) {
         throw new ReminderInputError(msg('changedElsewhere'));
       }
     }
-    if (items.length) await chrome.storage.local.set(Object.fromEntries(items.map((item) => [itemKey(item.id), item])));
-    else if (expected) await chrome.storage.local.remove([itemKey(expected.id), sentKey(expected.id)]);
+    if (items.length) await extension.storage.local.set(Object.fromEntries(items.map((item) => [itemKey(item.id), item])));
+    else if (expected) await extension.storage.local.remove([itemKey(expected.id), sentKey(expected.id)]);
   });
 }
 
@@ -168,7 +169,7 @@ function setupThemes() {
     const selected = motion.checked;
     error.hidden = true;
     try {
-      await chrome.storage.local.set({ [MOTION_KEY]: selected });
+      await extension.storage.local.set({ [MOTION_KEY]: selected });
     } catch (failure) {
       console.error(failure);
       if (motion.checked === selected) motion.checked = !selected;
@@ -183,7 +184,7 @@ function setupThemes() {
     error.hidden = true;
     applyTheme(selected);
     try {
-      await chrome.storage.local.set({ [THEME_KEY]: selected });
+      await extension.storage.local.set({ [THEME_KEY]: selected });
     } catch (failure) {
       console.error(failure);
       if (document.documentElement.dataset.theme === selected) applyTheme(previous);
@@ -192,7 +193,7 @@ function setupThemes() {
   });
   applyTheme();
   run(async () => {
-    const data = await chrome.storage.local.get([THEME_KEY, MOTION_KEY]);
+    const data = await extension.storage.local.get([THEME_KEY, MOTION_KEY]);
     applyTheme(data[THEME_KEY]);
     motion.checked = motionEnabled(data[MOTION_KEY]);
   });
@@ -251,7 +252,7 @@ function finish(item, message, remove = false) {
 }
 
 async function loadReminders() {
-  const data = await chrome.storage.local.get(null);
+  const data = await extension.storage.local.get(null);
   const items = reminders(data).sort((a, b) => dueAt(a) - dueAt(b));
   return { items, unreadable: Object.keys(data).filter((key) => key.startsWith('reminder:')).length > items.length };
 }
@@ -530,7 +531,7 @@ dialog.querySelector('form').addEventListener('submit', async (event) => {
   try {
     await withReminderLock(async () => {
       if (!stillSelected()) return;
-      const current = reminders(await chrome.storage.local.get(selected.map((item) => itemKey(item.id))));
+      const current = reminders(await extension.storage.local.get(selected.map((item) => itemKey(item.id))));
       if (!stillSelected()) return;
       const unchanged = unchangedSelection(selected, current);
       if (unchanged.length !== selected.length) {
@@ -579,11 +580,11 @@ setupThemes();
 reset();
 run(render);
 run(async () => {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const [tab] = await extension.tabs.query({ active: true, currentWindow: true });
   page = safePage(tab?.url);
   showKind();
 });
-chrome.storage.onChanged.addListener((changes, area) => {
+extension.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if (THEME_KEY in changes) applyTheme(changes[THEME_KEY].newValue);
   if (MOTION_KEY in changes) motion.checked = motionEnabled(changes[MOTION_KEY].newValue);

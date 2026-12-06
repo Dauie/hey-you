@@ -1,3 +1,4 @@
+import { extension } from './browser.js';
 import { dueKey, sentKey, withReminderLock } from './reminders.js';
 import { dueReminders, MOTION_KEY, newDueReminders, reminderDestination, shouldNudge } from './toolbar.js';
 
@@ -18,15 +19,15 @@ let delivered = {};
 
 async function setIcon(state) {
   if (iconState === state) return;
-  await chrome.action.setIcon({ path: icons[state] });
+  await extension.action.setIcon({ path: icons[state] });
   iconState = state;
 }
 
 async function updateToolbar(due, nudge) {
   const count = due.length;
   const steady = count ? 'ready' : 'rest';
-  await chrome.action.setTitle({ title: count ? counted('toolbarReady', count) : 'Hey You' });
-  await chrome.action.setBadgeBackgroundColor({ color: '#762b51' });
+  await extension.action.setTitle({ title: count ? counted('toolbarReady', count) : 'Hey You' });
+  await extension.action.setBadgeBackgroundColor({ color: '#762b51' });
   if (nudge) {
     try {
       await setIcon('perk');
@@ -35,12 +36,12 @@ async function updateToolbar(due, nudge) {
       console.error(error);
     }
   }
-  await chrome.action.setBadgeText({ text: count > 99 ? '99+' : count ? number(count) : '' });
+  await extension.action.setBadgeText({ text: count > 99 ? '99+' : count ? number(count) : '' });
   await setIcon(steady);
 }
 
 async function checkToolbar(data, allowMotion) {
-  const session = await chrome.storage.session.get(sessionKey);
+  const session = await extension.storage.session.get(sessionKey);
   const now = Date.now();
   const due = dueReminders(data, now);
   const fresh = newDueReminders(due, data);
@@ -51,23 +52,23 @@ async function checkToolbar(data, allowMotion) {
   if (nudge) for (const item of candidates) pulsed.add(occurrence(item));
   const retained = due.map(occurrence).filter((key) => pulsed.has(key));
   if (!(sessionKey in session) || nudge || retained.length !== pulsed.size) {
-    await chrome.storage.session.set({ [sessionKey]: retained });
+    await extension.storage.session.set({ [sessionKey]: retained });
   }
   await updateToolbar(due, nudge);
 }
 
 async function checkNotifications() {
   await withReminderLock(async () => {
-    const data = await chrome.storage.local.get(null);
-    const retry = (await chrome.storage.session.get(retryKey).catch(() => ({})))[retryKey];
+    const data = await extension.storage.local.get(null);
+    const retry = (await extension.storage.session.get(retryKey).catch(() => ({})))[retryKey];
     const due = dueReminders(data);
     const markers = (items) => Object.fromEntries(items.map((item) => [sentKey(item.id), dueKey(item)]));
     const previous = { ...retry, ...delivered };
     delivered = markers(newDueReminders(due, data).filter((item) => previous[sentKey(item.id)] === dueKey(item)));
     const fresh = newDueReminders(due, { ...data, ...delivered });
-    if (!due.length) await chrome.notifications.clear(notice);
+    if (!due.length) await extension.notifications.clear(notice);
     if (fresh.length) {
-      await chrome.notifications.create(notice, {
+      await extension.notifications.create(notice, {
         type: 'basic',
         iconUrl: 'icon.png',
         title: 'Hey You',
@@ -77,14 +78,14 @@ async function checkNotifications() {
     }
     if (Object.keys(delivered).length) {
       try {
-        await chrome.storage.local.set(delivered);
+        await extension.storage.local.set(delivered);
         delivered = {};
       } catch (error) {
-        await chrome.storage.session.set({ [retryKey]: delivered }).catch(console.error);
+        await extension.storage.session.set({ [retryKey]: delivered }).catch(console.error);
         throw error;
       }
     }
-    if (retry) await chrome.storage.session.remove(retryKey);
+    if (retry) await extension.storage.session.remove(retryKey);
   });
 }
 
@@ -94,7 +95,7 @@ function enqueue(work) {
 
 function queueCheck(allowMotion = false) {
   enqueue(async () => {
-    const data = await chrome.storage.local.get(null);
+    const data = await extension.storage.local.get(null);
     await Promise.all([
       checkToolbar(data, allowMotion).catch(console.error),
       checkNotifications().catch(console.error),
@@ -103,23 +104,23 @@ function queueCheck(allowMotion = false) {
 }
 
 async function ensureAlarm() {
-  if (!(await chrome.alarms.get(alarm))) await chrome.alarms.create(alarm, { periodInMinutes: 0.5 });
+  if (!(await extension.alarms.get(alarm))) await extension.alarms.create(alarm, { periodInMinutes: 0.5 });
 }
 
-chrome.runtime.onInstalled.addListener(() => queueCheck());
-chrome.runtime.onStartup.addListener(() => queueCheck());
-chrome.alarms.onAlarm.addListener((event) => {
+extension.runtime.onInstalled.addListener(() => queueCheck());
+extension.runtime.onStartup.addListener(() => queueCheck());
+extension.alarms.onAlarm.addListener((event) => {
   if (event.name === alarm) queueCheck(true);
 });
-chrome.storage.onChanged.addListener((changes, area) => {
+extension.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && Object.keys(changes).some((key) => key.startsWith('reminder:'))) queueCheck(true);
 });
-chrome.notifications.onClicked.addListener((id) => {
+extension.notifications.onClicked.addListener((id) => {
   if (id !== notice) return;
   enqueue(async () => {
-    const due = dueReminders(await chrome.storage.local.get(null));
-    if (due.length) await chrome.tabs.create({ url: chrome.runtime.getURL(reminderDestination(due)) });
-    await chrome.notifications.clear(notice);
+    const due = dueReminders(await extension.storage.local.get(null));
+    if (due.length) await extension.tabs.create({ url: extension.runtime.getURL(reminderDestination(due)) });
+    await extension.notifications.clear(notice);
   });
 });
 void ensureAlarm().catch(console.error);

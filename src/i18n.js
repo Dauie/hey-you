@@ -1,6 +1,8 @@
-export const msg = (key, substitutions) => chrome.i18n.getMessage(key, substitutions);
+import { extension } from './browser.js';
+
+export const msg = (key, substitutions) => extension.i18n.getMessage(key, substitutions);
 const catalog = msg('catalogLanguage');
-const browserLanguage = chrome.i18n.getUILanguage();
+const browserLanguage = extension.i18n.getUILanguage();
 export const uiLocale = catalog === 'en' && /^en(?:-|$)/i.test(browserLanguage) ? browserLanguage : catalog;
 const numbers = new Intl.NumberFormat(uiLocale);
 const plurals = new Intl.PluralRules(uiLocale);
