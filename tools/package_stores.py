@@ -32,6 +32,8 @@ def package(store):
             info = ZipInfo(name)
             info.create_system = 3
             info.external_attr = 0o100644 << 16
+            if name == "LICENSE" or Path(name).suffix in {".js", ".json", ".html", ".css", ".svg"}:
+                data = data.replace(b"\r\n", b"\n")
             archive.writestr(info, data, compress_type=ZIP_DEFLATED)
     print(target)
 
