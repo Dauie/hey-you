@@ -1,7 +1,7 @@
 {
   "name": "hey-you",
   "private": true,
-  "version": "0.5.2",
+  "version": "0.6.0",
   "type": "module",
   "scripts": { "test": "node --test", "check": "node --check src/background.js && node --check src/popup.js && node --check src/i18n.js && node --check src/themes.js && node --check src/toolbar.js" }
 }

@@ -12,6 +12,7 @@ import { counted, localizePage, msg, number, uiLocale } from './i18n.js';
 const $ = (selector) => document.querySelector(selector);
 const form = $('#capture');
 const kindSelect = form.elements.kind;
+const repeatSelect = $('#repeat');
 const scheduleToggle = $('#schedule-toggle');
 const scheduleFields = $('#schedule-fields');
 const input = $('#text');
@@ -49,14 +50,20 @@ function setScheduleExpanded(expanded) {
   scheduleToggle.setAttribute('aria-expanded', String(expanded));
 }
 
-function captureSchedules(original, type, dateValue, timeValue, today, addPrep) {
-  if (original) return [editSchedule(original, dateValue, timeValue, today)];
+function captureSchedules(original, type, dateValue, timeValue, today, addPrep, repeat) {
+  if (original) return [editSchedule(original, dateValue, timeValue, today, repeat)];
   const birthday = type === 'birthday' ? dateValue.slice(5) : null;
   const base = { kind: type, date: dateValue, time: timeValue, birthday, lead: 0 };
-  if (!birthday) return [base];
+  if (!birthday) return [editSchedule(base, dateValue, timeValue, today, repeat)];
   const schedules = [scheduledBirthday(base, today)];
   if (addPrep) schedules.push(scheduledBirthday({ ...base, lead: 7 }, today));
   return schedules;
+}
+
+function repeatSummary(when, item) {
+  if (!item.repeat) return when;
+  const frequency = repeatSelect.querySelector(`option[value="${item.repeat}"]`).textContent;
+  return msg('repeatSchedule', [item.snoozeDate ? msg('snoozedUntil', when) : when, frequency]);
 }
 
 function showSchedule() {
@@ -65,7 +72,7 @@ function showSchedule() {
     return;
   }
   const today = localDate();
-  const schedules = captureSchedules(editing, kind(), date.value, time.value, today, prep.checked);
+  const schedules = captureSchedules(editing, kind(), date.value, time.value, today, prep.checked, repeatSelect.value);
   const [item] = schedules;
   if ((!editing || dueKey(editing) !== dueKey(item)) && schedules.some((entry) => !scheduleTimeExists(entry))) {
     scheduleToggle.textContent = msg('chooseOtherTime');
@@ -76,12 +83,13 @@ function showSchedule() {
   const day = dayValue === today ? msg('today') : dayValue === shiftDays(today, 1) ? msg('tomorrow')
     : new Intl.DateTimeFormat(uiLocale, { dateStyle: 'medium' }).format(scheduled);
   const clock = new Intl.DateTimeFormat(uiLocale, { timeStyle: 'short' }).format(scheduled);
-  scheduleToggle.textContent = `${day} · ${clock}`;
+  scheduleToggle.textContent = repeatSummary(`${day} · ${clock}`, item);
 }
 
 function showKind(resetDate = false) {
   const birthday = kind() === 'birthday';
   $('#quick').hidden = birthday;
+  $('#repeat-row').hidden = birthday;
   $('#prep-row').hidden = !birthday || !!editing;
   $('#link-row').hidden = birthday || !(editing?.url || page);
   $('#link-label').textContent = editing?.url ? msg('keepPage') : msg('attachPage');
@@ -223,6 +231,7 @@ function edit(item) {
   $('#error').hidden = true;
   editing = item;
   kindSelect.value = item.kind;
+  repeatSelect.value = item.repeat ?? '';
   kindSelect.disabled = true;
   input.value = item.name ?? item.text;
   date.value = item.birthday ? item.date : item.snoozeDate ?? item.date;
@@ -320,7 +329,8 @@ async function render() {
     if (selected) target = summary;
     const panel = element('div');
     panel.className = 'reminder-details';
-    panel.append(element('p', item.birthday ? msg('yearlyDate', dateFormat.format(when)) : dateFormat.format(when)));
+    const formattedDate = dateFormat.format(when);
+    panel.append(element('p', item.birthday ? msg('yearlyDate', formattedDate) : repeatSummary(formattedDate, item)));
     if (safePage(item.url)) {
       const link = element('a', msg('openPage'));
       link.dataset.reminderControl = 'page';
@@ -347,9 +357,10 @@ async function render() {
     actions.append(
       action('calendarAction', item, () => openCalendar([item])),
       action('editAction', item, () => edit(item)),
-      action(item.birthday ? 'skipYear' : 'skipAction', item, finish(item, msg(item.birthday ? 'skippedYear' : 'skipped'))),
+      action(item.birthday ? 'skipYear' : item.repeat ? 'skipOccurrence' : 'skipAction', item, finish(item, msg(item.birthday ? 'skippedYear' : 'skipped'))),
     );
     if (item.birthday) actions.append(action('removeYearly', item, finish(item, msg('removedYearly'), true)));
+    else if (item.repeat) actions.append(action('removeSeries', item, finish(item, msg('removedSeries'), true)));
     panel.append(actions);
     more.append(summary, panel);
     li.append(more);
@@ -374,6 +385,7 @@ async function render() {
 }
 
 kindSelect.addEventListener('change', () => showKind(true));
+repeatSelect.addEventListener('change', showSchedule);
 date.addEventListener('input', showSchedule);
 time.addEventListener('input', showSchedule);
 prep.addEventListener('change', showSchedule);
@@ -405,12 +417,13 @@ form.addEventListener('submit', (event) => {
   const timeValue = time.value;
   const url = !isBirthday && $('#link').checked ? original?.url || page : '';
   const addPrep = isBirthday && prep.checked && !original;
+  const repeat = isBirthday ? '' : repeatSelect.value;
   save.disabled = true;
   run(async () => {
     try {
       if (!validDate(dateValue) || !validTime(timeValue)) throw new RangeError('Invalid reminder schedule');
       const today = localDate();
-      const schedules = captureSchedules(original, type, dateValue, timeValue, today, addPrep);
+      const schedules = captureSchedules(original, type, dateValue, timeValue, today, addPrep, repeat);
       if ((!original || dueKey(original) !== dueKey(schedules[0])) && schedules.some((entry) => !scheduleTimeExists(entry))) {
         setScheduleExpanded(true);
         time.focus();

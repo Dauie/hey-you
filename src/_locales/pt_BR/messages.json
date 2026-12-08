@@ -249,6 +249,48 @@
   "quickDatesAria": {
     "message": "Datas sugeridas"
   },
+  "repeatLabel": {
+    "message": "Repetição"
+  },
+  "repeatNone": {
+    "message": "Não se repete"
+  },
+  "repeatDaily": {
+    "message": "Todos os dias"
+  },
+  "repeatWeekly": {
+    "message": "Toda semana"
+  },
+  "repeatMonthly": {
+    "message": "Todo mês"
+  },
+  "repeatYearly": {
+    "message": "Todo ano"
+  },
+  "snoozedUntil": {
+    "message": "Adiado para $WHEN$",
+    "placeholders": { "when": { "content": "$1" } }
+  },
+  "repeatSchedule": {
+    "message": "$WHEN$ · $FREQUENCY$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      },
+      "frequency": {
+        "content": "$2"
+      }
+    }
+  },
+  "skipOccurrence": {
+    "message": "Pular desta vez"
+  },
+  "removeSeries": {
+    "message": "Excluir lembrete recorrente"
+  },
+  "removedSeries": {
+    "message": "Lembrete recorrente excluído."
+  },
   "readyTitle": {
     "message": "Para agora"
   },

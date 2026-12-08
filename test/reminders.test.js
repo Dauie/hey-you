@@ -121,6 +121,96 @@ test('Calendar timestamps reject UTC years outside the supported range', (t) => 
   assert.match(calendarEvent(birthday, false, new Date('0001-01-01T00:00:00Z')), /DTSTAMP:00010101T000000Z/);
 });
 
+const follow = { id: 'repeat-1', text: 'Call Maya', kind: 'follow', date: '2027-01-29', time: '18:00' };
+const repeating = (date, frequency) => editSchedule({ ...follow, date }, date, follow.time, date, frequency);
+
+test('One-time reminders stay one-time and birthdays keep their own schedule', () => {
+  assert.equal(complete(follow), null);
+  assert.equal(editSchedule(follow, follow.date, follow.time), follow);
+  assert.equal(editSchedule(birthday, birthday.date, birthday.time, birthday.date, 'daily'), birthday);
+  assert.equal(validReminder({ ...birthday, repeat: 'weekly' }), false);
+  assert.equal(validReminder({ ...follow, repeat: 'sometimes' }), false);
+  assert.equal(validReminder({ ...follow, repeat: 'monthly', repeatDay: 0 }), false);
+});
+
+test('Done or Skip advances once, even early, without replaying missed alerts', () => {
+  const daily = repeating('2027-02-01', 'daily');
+  assert.equal(complete(daily, at('2027-01-31T08:00')).date, '2027-02-02');
+  assert.equal(complete(daily, at('2027-02-05T17:59')).date, '2027-02-05');
+  assert.equal(complete(daily, at('2027-02-05T18:00')).date, '2027-02-06');
+  const friday = repeating('2027-01-29', 'weekly');
+  const snoozed = { ...friday, snoozeDate: '2027-02-06', snoozeTime: '08:00' };
+  assert.equal(complete(snoozed, at('2027-02-01T09:00')).date, '2027-02-12');
+  const next = complete(snoozed, at('2027-02-06T09:00'));
+  assert.equal(next.date, '2027-02-12');
+  assert.equal(next.snoozeDate, null);
+  assert.equal(next.time, '18:00');
+  assert.equal(next.id, friday.id);
+  assert.notEqual(dueKey(next), dueKey(snoozed));
+});
+
+function at(local) { return new Date(local + ':00'); }
+
+test('Monthly and yearly schedules restore the original day after a short month', () => {
+  const jan = repeating('2027-01-31', 'monthly');
+  const feb = complete(jan, jan.date);
+  assert.equal(feb.date, '2027-02-28');
+  assert.equal(complete(feb, feb.date).date, '2027-03-31');
+  assert.equal(complete(jan, at('2028-02-28T23:00')).date, '2028-02-29');
+  const leap = repeating('2028-02-29', 'yearly');
+  const next = complete(leap, leap.date);
+  assert.equal(next.date, '2029-02-28');
+  assert.equal(complete(next, at('2032-02-28T20:00')).date, '2032-02-29');
+  assert.equal(complete(repeating('0099-01-31', 'monthly'), '0099-02-01').date, '0099-02-28');
+  assert.throws(() => complete(repeating('9999-12-31', 'yearly'), '9999-12-31'), RangeError);
+});
+
+test('Editing a series preserves its anchor unless the date or frequency changes', () => {
+  const feb = complete(repeating('2027-01-31', 'monthly'), '2027-01-31');
+  const snoozed = { ...feb, snoozeDate: '2027-03-02', snoozeTime: '18:00' };
+  assert.equal(editSchedule(snoozed, snoozed.snoozeDate, '18:00'), snoozed);
+  const clock = editSchedule(snoozed, snoozed.snoozeDate, '09:00');
+  assert.equal(clock.snoozeTime, '09:00');
+  assert.equal(complete(clock, '2027-03-03').date, '2027-03-31');
+  const changed = editSchedule(clock, '2027-03-12', '09:00');
+  assert.equal(complete(changed, changed.date).date, '2027-04-12');
+  const weekly = editSchedule(clock, clock.snoozeDate, '09:00', '2027-03-01', 'weekly');
+  assert.equal(complete(weekly, weekly.date).date, '2027-03-09');
+  const once = editSchedule(weekly, weekly.date, weekly.time, weekly.date, '');
+  assert.equal(complete(once), null);
+  assert.ok(validReminder(once));
+  assert.deepEqual(unchangedSelection([weekly], [once]), []);
+});
+
+test('Daily schedules cross a clock change and export only the current occurrence', (t) => {
+  useTimeZone(t, 'America/New_York');
+  const start = { ...repeating('2027-03-13', 'daily'), time: '02:30', url: 'https://example.com/private' };
+  const gap = complete(start, start.date);
+  assert.equal(gap.date, '2027-03-14');
+  assert.equal(localTime(dueAt(gap)), '03:30');
+  assert.equal(localTime(dueAt(complete(gap, gap.date))), '02:30');
+  const ics = calendarEvent(gap);
+  assert.equal(ics.match(/^BEGIN:VEVENT\r?$/gm)?.length, 1);
+  assert.doesNotMatch(ics, /RRULE|https:/);
+});
+
+test('A clock gap across midnight does not hide a future daily occurrence', (t) => {
+  useTimeZone(t, 'America/Nuuk');
+  const item = { ...repeating('2027-03-26', 'daily'), time: '23:30' };
+  const next = complete(item, at('2027-03-28T00:10'));
+  assert.equal(next.date, '2027-03-27');
+  assert.equal(localTime(dueAt(next)), '00:30');
+});
+
+test('Time edits on snoozed series check the effective occurrence', (t) => {
+  useTimeZone(t, 'America/New_York');
+  const item = { ...repeating('2027-03-14', 'weekly'), time: '01:30', snoozeDate: '2027-03-15', snoozeTime: '01:30' };
+  const changed = editSchedule(item, item.snoozeDate, '02:30');
+  assert.ok(scheduleTimeExists(changed));
+  assert.equal(complete(changed, changed.snoozeDate).date, '2027-03-21');
+  assert.equal(scheduleTimeExists({ ...changed, snoozeDate: null }), false);
+});
+
 test('Calendar selection keeps only unchanged selected reminders', () => {
   const edited = { ...birthday, id: 'edit' };
   const removed = { ...birthday, id: 'remove' };

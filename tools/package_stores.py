@@ -1,4 +1,4 @@
-"""Package the same source for Firefox Add-ons and Opera Add-ons. Run with Python 3."""
+"""Package the same source for Chrome, Firefox and Opera. Run with Python 3."""
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -39,5 +39,5 @@ def package(store):
 
 
 if __name__ == "__main__":
-    for store in ("firefox", "opera"):
+    for store in ("chrome", "firefox", "opera"):
         package(store)

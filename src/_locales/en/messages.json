@@ -249,6 +249,48 @@
   "quickDatesAria": {
     "message": "Suggested dates"
   },
+  "repeatLabel": {
+    "message": "Repeat"
+  },
+  "repeatNone": {
+    "message": "Does not repeat"
+  },
+  "repeatDaily": {
+    "message": "Daily"
+  },
+  "repeatWeekly": {
+    "message": "Weekly"
+  },
+  "repeatMonthly": {
+    "message": "Monthly"
+  },
+  "repeatYearly": {
+    "message": "Yearly"
+  },
+  "snoozedUntil": {
+    "message": "Snoozed until $WHEN$",
+    "placeholders": { "when": { "content": "$1" } }
+  },
+  "repeatSchedule": {
+    "message": "$WHEN$ · $FREQUENCY$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      },
+      "frequency": {
+        "content": "$2"
+      }
+    }
+  },
+  "skipOccurrence": {
+    "message": "Skip this occurrence"
+  },
+  "removeSeries": {
+    "message": "Remove repeating reminder"
+  },
+  "removedSeries": {
+    "message": "Repeating reminder removed."
+  },
   "readyTitle": {
     "message": "Ready now"
   },

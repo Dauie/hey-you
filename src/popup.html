@@ -52,6 +52,15 @@
             <button type="button" data-days="1" data-i18n="tomorrow">Tomorrow</button>
             <button type="button" data-days="7" data-i18n="inAWeek">In a week</button>
           </div>
+          <label id="repeat-row"><span data-i18n="repeatLabel">Repeat</span>
+            <select id="repeat" name="repeat">
+              <option value="" data-i18n="repeatNone">Does not repeat</option>
+              <option value="daily" data-i18n="repeatDaily">Daily</option>
+              <option value="weekly" data-i18n="repeatWeekly">Weekly</option>
+              <option value="monthly" data-i18n="repeatMonthly">Monthly</option>
+              <option value="yearly" data-i18n="repeatYearly">Yearly</option>
+            </select>
+          </label>
           <label class="check" id="prep-row" hidden><input type="checkbox" id="prep"> <span data-i18n="prepLabel">Remind me a week early to plan or send a card</span></label>
           <label class="check" id="link-row" hidden><input type="checkbox" id="link"> <span id="link-label" data-i18n="attachPage">Attach the current page</span></label>
         </div>

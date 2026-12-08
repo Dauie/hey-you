@@ -4,7 +4,7 @@ Marching Bear Labs makes Hey You. You do not need an account. Hey You does not s
 
 ## Data on your device
 
-Hey You saves reminder text, birthday names and dates, reminder times, snoozes, optional page links, and settings in your browser profile. It uses this data on your device to show reminders and check when they are due. Hey You does not sync reminders between devices or send them to Marching Bear Labs. It does not sell reminder data or use it for advertising.
+Hey You saves reminder text, birthday names and dates, reminder times, repeat schedules, snoozes, optional page links, and settings in your browser profile. It uses this data on your device to show reminders and check when they are due. Hey You does not sync reminders between devices or send them to Marching Bear Labs. It does not sell reminder data or use it for advertising.
 
 When you open Hey You on a web page, your browser can give it access to that tab’s address. Hey You reads the address to offer **Attach the current page**. It saves the full web address only if you select that option and save the reminder. This can include information after `?` or `#` in the address. Hey You does not read browsing history, page content, contacts, or messages.
 
@@ -20,6 +20,6 @@ If you open an attached link, your browser visits the saved address. **View sour
 
 ## Deletion
 
-One-time reminders do not expire when their due date passes. Select **Done** or **Let it go** to remove one. Completing a birthday reminder moves it to a future year. Select **Remove yearly reminder** to stop that reminder. If you created a week-early reminder, remove it separately.
+One-time reminders do not expire when their due date passes. Select **Done** or **Let it go** to remove one. Completing a repeating reminder advances its schedule. Select **Remove repeating reminder** to delete the series. Completing a birthday reminder moves it to a future year. Select **Remove yearly reminder** to stop that reminder. If you created a week-early reminder, remove it separately.
 
 Uninstall Hey You to remove its data from that browser profile. Delete downloaded files and imported calendar events separately.

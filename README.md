@@ -32,14 +32,17 @@ To make an optional donation, open [Ko-fi](https://ko-fi.com/marchingbear) from 
 ## How it works
 
 - Write what you want to do. Pick a date and time. If the clock skips that time, choose another time. If the clock repeats it, Hey You uses the first occurrence.
-- When **Later** or an annual recurrence moves an existing reminder into a clock gap, the browser moves that occurrence forward by the gap.
+- When **Later** or a repeat schedule moves an existing reminder into a clock gap, the browser moves that occurrence forward by the gap.
 - Select **Attach the current page** if you want to save a link with the reminder.
-- For a birthday, you can also set a yearly reminder one week early.
+- For a follow-up or promise, open the date and time controls. Choose **Daily**, **Weekly**, **Monthly**, or **Yearly** under **Repeat**. New reminders do not repeat by default.
+- **Done** and **Skip this occurrence** move a repeating reminder to its next scheduled time. **Later** does not change the repeat schedule.
+- A monthly reminder for the 31st uses the last day of shorter months. A yearly reminder for February 29 uses February 28 in other years.
+- Select **Remove repeating reminder** to stop the series. For a birthday, you can also set a yearly reminder one week early.
 - Bedhead perks up once when a reminder is due. The toolbar keeps a still icon and the due count. It does not repeat the motion for missed reminders.
 - **Ready now** shows due reminders first, with **Done** and **Later** available directly. Click a notification to open the due reminder or the list.
 - **Later** moves a reminder one day forward. **Let it go** skips a one-time reminder. **Skip this year** keeps future yearly reminders.
 - **Calendar** downloads one event. **Export calendar** lets you choose several reminders and download one `.ics` file.
-- Each birthday exports as one event, not a recurring series. Check event alerts after you import the file.
+- Each repeating reminder or birthday exports as one event, not a recurring series. Check event alerts after you import the file.
 - Calendar events use the reminder text as the title. Choose **Personal reminder** to keep the text out of the file and its alerts. Exports never include the attached link.
 
 ## Privacy and delivery
@@ -62,8 +65,8 @@ Run `python tools/package_stores.py` from this checkout. The packager uses Pytho
 
 | Store | Local package | Test installation |
 | --- | --- | --- |
-| [Firefox Add-ons](https://addons.mozilla.org/developers/) | `dist/hey-you-0.5.2-firefox.zip` | In Firefox 142 or later, open `about:debugging#/runtime/this-firefox`. Select **Load Temporary Add-on** and choose the ZIP. |
-| [Opera Add-ons](https://addons.opera.com/developer/) | `dist/hey-you-0.5.2-opera.zip` | Extract the ZIP. Enable developer mode in `opera://extensions`. Select **Load unpacked** and choose the folder that contains `manifest.json`. |
+| [Firefox Add-ons](https://addons.mozilla.org/developers/) | `dist/hey-you-0.6.0-firefox.zip` | In Firefox 142 or later, open `about:debugging#/runtime/this-firefox`. Select **Load Temporary Add-on** and choose the ZIP. |
+| [Opera Add-ons](https://addons.opera.com/developer/) | `dist/hey-you-0.6.0-opera.zip` | Extract the ZIP. Enable developer mode in `opera://extensions`. Select **Load unpacked** and choose the folder that contains `manifest.json`. |
 
 Firefox uses the same background module in an event page. Opera uses a service worker. Both packages have the same interface, permissions and reminder storage format. Each browser keeps its own reminders.
 
@@ -72,14 +75,14 @@ Firefox uses the same background module in an event page. Opera uses a service w
 - **Review notes:** No account or credentials are required. Save a reminder for a minute from now. Keep the browser open. Check the due badge and the generic notification.
 - Open **Ready now**. Select **Later** to move a reminder forward one day. Use **Calendar** to preview and download a named or private event. Exports omit the attached link.
 - **Privacy:** The Firefox manifest declares no required data collection. Storage is local. Calendar downloads and external navigation require a user action. Review [PRIVACY.md](PRIVACY.md) before completing either store form.
-- **Verification:** On Windows, the Firefox 142 and Opera 141 toolbar popups were tested in English, Canadian French, and Brazilian Portuguese. Firefox delivered a timed reminder with all extension views closed. The Firefox package passed `web-ext lint --warnings-as-errors`.
+- **Version 0.5.2 verification:** On Windows, the Firefox 142 and Opera 141 toolbar popups were tested in English, Canadian French, and Brazilian Portuguese. Firefox delivered a timed reminder with all extension views closed. The Firefox package passed `web-ext lint --warnings-as-errors`.
 - **Signing:** Keep the Firefox ID `hey-you@marchingbearlabs` for updates. Submit to AMO as a listed desktop extension only after approval. Mozilla signs approved releases. A temporary installation does not persist across restarts.
 - If Opera requests a packed CRX, use Opera’s [Pack extension](https://help.opera.com/en/extensions/basics/) on the extracted folder. Keep the publisher’s private key outside the extension and source repository. Do not rename a ZIP to CRX.
 - Verify the public privacy policy shows the current browser-neutral text. Provide the publisher contact and confirm the store terms yourself. Do not submit without release approval.
 
 ## Chrome Web Store release
 
-- Test the three-language pilot package, `dist/hey-you-0.5.1-pilot.zip`. The earlier Canadian pilot does not include Brazilian Portuguese.
+- Run `python tools/package_stores.py`. Test `dist/hey-you-0.6.0-chrome.zip`. Earlier packages do not include repeat schedules.
 - Keep `manifest.json`, `LICENSE`, and `_locales/` at the root of the pilot ZIP.
 - Extract `dist/hey-you-store-images.zip` for the dashboard image uploads. Do not upload this archive as the extension package.
 - Use `icon-128.png` for the store icon. It matches `src/icon.png` in the extension package.
