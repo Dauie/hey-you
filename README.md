@@ -16,7 +16,7 @@ To keep reminders from the earlier prototype, reload the existing extension in C
 
 ## Interface language
 
-The pilot includes English, Canadian French, and Brazilian Portuguese (`pt-BR`). The browser selects a bundled catalog from its interface language. French variants use Canadian French. Other unsupported languages use English. Hey You does not use the current page or your location to select a language.
+Hey You includes English, Canadian French, Brazilian Portuguese (`pt-BR`), and Romanian (`ro`). The browser selects a bundled catalog from its interface language. French variants use Canadian French. Other unsupported languages use English. Hey You does not use the current page or your location to select a language.
 
 Changing the interface language does not translate your saved reminders or change their schedules. Calendar exports keep the saved text unless you choose a private title.
 
@@ -70,7 +70,7 @@ Run `python tools/package_stores.py` from this checkout. The packager uses Pytho
 
 Firefox uses the same background module in an event page. Opera uses a service worker. Both packages have the same interface, permissions and reminder storage format. Each browser keeps its own reminders.
 
-- **Listing:** Use the name **Hey You** and the existing English, French and Brazilian Portuguese copy below. AMO category: **Alerts & Updates**. Opera category: **Productivity**. Use the included MIT license.
+- **Listing:** Use the name **Hey You** and the listing copy below. AMO category: **Alerts & Updates**. Opera category: **Productivity**. Use the included MIT license.
 - **Media:** Use the 128 px Bedhead icon. Use Firefox captures for AMO. Use the 612 × 408 Opera captures for Opera Add-ons.
 - **Review notes:** No account or credentials are required. Save a reminder for a minute from now. Keep the browser open. Check the due badge and the generic notification.
 - Open **Ready now**. Select **Later** to move a reminder forward one day. Use **Calendar** to preview and download a named or private event. Exports omit the attached link.
@@ -92,6 +92,7 @@ Firefox uses the same background module in an event page. Opera uses a service w
 - Lead with the premise: **Hey You helps you remember to reach out. Set a reminder to ask how it went, call on a birthday, or keep a small promise. Hey You reminds you. You send the message or make the call.**
 - For the French listing, use the matching screenshots in `dist/store/fr/`. The suggested copy is: **Pensez à prendre des nouvelles. Créez un rappel pour demander à quelqu’un comment s’est passée son entrevue, appeler pour un anniversaire ou tenir une petite promesse. Hey You vous le rappelle. C’est vous qui écrivez ou qui appelez.**
 - For the Brazilian Portuguese listing, use the screenshots in `dist/store/pt_BR/`. The suggested copy is: **Lembre de dar um alô. Crie um lembrete para perguntar como foi a entrevista, ligar no aniversário ou cumprir uma pequena promessa. O Hey You avisa na hora. Quem manda a mensagem ou faz a ligação é você.**
+- For the Romanian listing, use this suggested copy: **Amintește-ți să iei legătura cu cei dragi. Creează un memento ca să întrebi cum a fost la interviu, să suni de ziua cuiva sau să te ții de o promisiune. Hey You îți amintește. Tu trimiți mesajul sau dai telefon.**
 - Use the [public privacy policy](https://github.com/Dauie/hey-you/blob/main/PRIVACY.md) in the Privacy practices tab. Verify that it shows the current policy without sign-in before submission.
 - State the single purpose: **Set and manage personal reminders for friends and family.**
 - Explain `storage` for local reminders and settings, `alarms` for due checks, and `notifications` for generic alerts.

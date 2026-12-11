@@ -1,0 +1,480 @@
+{
+  "actionName": {
+    "message": "$ACTION$: $TEXT$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      },
+      "text": {
+        "content": "$2"
+      }
+    }
+  },
+  "alertsNote": {
+    "message": "Lasă browserul deschis și permite notificările."
+  },
+  "alertsTitle": {
+    "message": "Alerte"
+  },
+  "appearance": {
+    "message": "Aspect"
+  },
+  "attachPage": {
+    "message": "Atașează pagina curentă"
+  },
+  "birthdayDate": {
+    "message": "Data nașterii"
+  },
+  "birthdayPrep": {
+    "message": "Pregătiri pentru aniversare"
+  },
+  "birthdayPrompt": {
+    "message": "A cui e ziua de naștere?"
+  },
+  "calendarAction": {
+    "message": "Calendar"
+  },
+  "calendarAdd": {
+    "message": "Adaugă în calendar"
+  },
+  "calendarBatch": {
+    "message": "Exportă evenimente în calendar"
+  },
+  "calendarImport": {
+    "message": "Importă fișierul .ics în calendar. Verifică alertele evenimentelor după import."
+  },
+  "calendarLegend": {
+    "message": "Titlu în calendar"
+  },
+  "calendarNote": {
+    "message": "Selectează Calendar lângă un memento pentru a descărca evenimentul."
+  },
+  "calendarPrivacyNote": {
+    "message": "Cei care îți pot vedea calendarul sau alertele pot vedea și titlul evenimentului."
+  },
+  "cancel": {
+    "message": "Anulează"
+  },
+  "cancelEdit": {
+    "message": "Anulează modificările"
+  },
+  "captureTitle": {
+    "message": "Memento nou"
+  },
+  "catalogLanguage": {
+    "message": "ro"
+  },
+  "changedElsewhere": {
+    "message": "Acest memento s-a modificat în altă fereastră a extensiei. Deschide-l din nou înainte să-l modifici."
+  },
+  "changedSelection": {
+    "message": "Mementourile s-au modificat. Verifică selecția înainte de descărcare."
+  },
+  "chooseDateTime": {
+    "message": "Alege data și ora"
+  },
+  "chooseOtherTime": {
+    "message": "Alege altă oră"
+  },
+  "chooseReminders": {
+    "message": "Alege mementourile"
+  },
+  "clearSelection": {
+    "message": "Golește selecția"
+  },
+  "darkThemes": {
+    "message": "Teme întunecate"
+  },
+  "dateRangeError": {
+    "message": "Alege o dată din intervalul acceptat."
+  },
+  "dialogClose": {
+    "message": "Închide"
+  },
+  "donate": {
+    "message": "Donează"
+  },
+  "donateAriaLabel": {
+    "message": "Donează prin Ko-fi (se deschide într-o filă nouă)"
+  },
+  "donateKofi": {
+    "message": "Donează prin Ko-fi"
+  },
+  "doneAction": {
+    "message": "Gata"
+  },
+  "downloadIcs": {
+    "message": "Descarcă fișierul .ics"
+  },
+  "downloadedOne": {
+    "message": "Ai descărcat evenimentul de calendar."
+  },
+  "downloadedFew": {
+    "message": "Ai descărcat $COUNT$ evenimente de calendar.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "downloadedOther": {
+    "message": "Ai descărcat $COUNT$ de evenimente de calendar.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "editAction": {
+    "message": "Editează"
+  },
+  "editReminder": {
+    "message": "Editează mementoul"
+  },
+  "emptyMessage": {
+    "message": "Nu ai încă niciun memento."
+  },
+  "eventPreview": {
+    "message": "Titlul evenimentului: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "eventTitleLabel": {
+    "message": "Textul mementoului"
+  },
+  "exampleName": {
+    "message": "Mara"
+  },
+  "exportCalendar": {
+    "message": "Exportă în calendar"
+  },
+  "exportFailure": {
+    "message": "Fișierul de calendar nu s-a descărcat. Încearcă din nou."
+  },
+  "exportRange": {
+    "message": "Data unui eveniment este în afara intervalului acceptat. Schimbă data sau exclude evenimentul din export."
+  },
+  "extDescription": {
+    "message": "Nu uita să întrebi cum a fost, să suni de ziua cuiva sau să te ții de o promisiune."
+  },
+  "firstEventPreview": {
+    "message": "Primul eveniment: $TITLE$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "followExample": {
+    "message": "Întreab-o pe Mara cum a fost la interviu"
+  },
+  "followUp": {
+    "message": "Revenire"
+  },
+  "generalError": {
+    "message": "Ceva nu a mers. Încearcă din nou."
+  },
+  "inAWeek": {
+    "message": "Peste o săptămână"
+  },
+  "keepPage": {
+    "message": "Păstrează pagina atașată"
+  },
+  "kindBirthday": {
+    "message": "Zi de naștere"
+  },
+  "kindFollow": {
+    "message": "Revino cu o întrebare"
+  },
+  "kindPromise": {
+    "message": "Ține-te de o promisiune"
+  },
+  "laterAction": {
+    "message": "Mai târziu"
+  },
+  "lightThemes": {
+    "message": "Teme luminoase"
+  },
+  "listTitle": {
+    "message": "Urmează"
+  },
+  "markedDone": {
+    "message": "Ai marcat mementoul ca rezolvat."
+  },
+  "motionLabel": {
+    "message": "Animează pictograma Bedhead o singură dată la ora programată"
+  },
+  "movedLater": {
+    "message": "Ai amânat mementoul cu o zi."
+  },
+  "newDateLabel": {
+    "message": "Amintește-mi pe"
+  },
+  "noExport": {
+    "message": "Nu mai ai mementouri de exportat. Selectează Anulează."
+  },
+  "noticeOne": {
+    "message": "Ai un memento personal."
+  },
+  "noticeOther": {
+    "message": "Ai mementouri personale."
+  },
+  "openPage": {
+    "message": "Deschide pagina atașată"
+  },
+  "personalReminder": {
+    "message": "Memento personal"
+  },
+  "planBirthday": {
+    "message": "$NAME$ — pregătește-te pentru ziua de naștere",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "prepLabel": {
+    "message": "Amintește-mi cu o săptămână înainte să fac pregătiri sau să trimit o felicitare"
+  },
+  "privacyNote": {
+    "message": "Hey You salvează notițele în acest profil. Exporturile în calendar includ textul mementoului dacă nu alegi Memento personal."
+  },
+  "privacyNoteFooter": {
+    "message": "Notițe private · Salvate pe acest dispozitiv"
+  },
+  "privacyTitle": {
+    "message": "Confidențialitate"
+  },
+  "promise": {
+    "message": "Promisiune"
+  },
+  "promiseExample": {
+    "message": "Trimite-i tatei rețeta de supă"
+  },
+  "quickDatesAria": {
+    "message": "Date sugerate"
+  },
+  "repeatLabel": {
+    "message": "Repetare"
+  },
+  "repeatNone": {
+    "message": "Nu se repetă"
+  },
+  "repeatDaily": {
+    "message": "Zilnic"
+  },
+  "repeatWeekly": {
+    "message": "Săptămânal"
+  },
+  "repeatMonthly": {
+    "message": "Lunar"
+  },
+  "repeatYearly": {
+    "message": "Anual"
+  },
+  "snoozedUntil": {
+    "message": "Amânat până la $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "repeatSchedule": {
+    "message": "$WHEN$ · $FREQUENCY$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      },
+      "frequency": {
+        "content": "$2"
+      }
+    }
+  },
+  "skipOccurrence": {
+    "message": "Sari peste această dată"
+  },
+  "removeSeries": {
+    "message": "Șterge mementoul recurent"
+  },
+  "removedSeries": {
+    "message": "Ai șters mementoul recurent."
+  },
+  "readyTitle": {
+    "message": "De făcut acum"
+  },
+  "reminderCountOne": {
+    "message": "$COUNT$ memento",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderCountFew": {
+    "message": "$COUNT$ mementouri",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderCountOther": {
+    "message": "$COUNT$ de mementouri",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reminderPrompt": {
+    "message": "Ce vrei să-ți amintești?"
+  },
+  "reminderTypeAria": {
+    "message": "Tipul mementoului"
+  },
+  "removeYearly": {
+    "message": "Șterge mementoul anual"
+  },
+  "removedEditing": {
+    "message": "Acest memento a fost șters din altă fereastră a extensiei. Copiază textul necesar, apoi selectează Anulează modificările."
+  },
+  "removedElsewhere": {
+    "message": "Acest memento a fost șters din altă fereastră a extensiei."
+  },
+  "removedYearly": {
+    "message": "Ai șters mementoul anual."
+  },
+  "saveChanges": {
+    "message": "Salvează modificările"
+  },
+  "saveReminder": {
+    "message": "Amintește-mi"
+  },
+  "saved": {
+    "message": "Ai salvat mementoul."
+  },
+  "selectAll": {
+    "message": "Selectează tot"
+  },
+  "selectedCount": {
+    "message": "Selecție: $COUNT$ din $TOTAL$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "settings": {
+    "message": "Setări"
+  },
+  "settingsError": {
+    "message": "Setarea nu s-a salvat. Încearcă din nou."
+  },
+  "skipAction": {
+    "message": "Renunță"
+  },
+  "skipYear": {
+    "message": "Sari peste anul acesta"
+  },
+  "skippedYear": {
+    "message": "Ai sărit peste mementoul anual pentru anul acesta."
+  },
+  "skipped": {
+    "message": "Ai renunțat la memento."
+  },
+  "skippedTime": {
+    "message": "La data unui memento, ceasul local sare peste această oră. Alege altă oră."
+  },
+  "supportByline": {
+    "message": "Creat cu drag de Marching Bear Labs."
+  },
+  "supportTitle": {
+    "message": "Gratuit și cu sursă deschisă"
+  },
+  "theme_after_hours": {
+    "message": "După program"
+  },
+  "theme_darkroom": {
+    "message": "Cameră obscură"
+  },
+  "theme_day_shift": {
+    "message": "Tura de zi"
+  },
+  "theme_ember": {
+    "message": "Jar"
+  },
+  "theme_lemon_ink": {
+    "message": "Cerneală de lămâie"
+  },
+  "theme_low_tide": {
+    "message": "Reflux"
+  },
+  "theme_rosewood": {
+    "message": "Lemn de trandafir"
+  },
+  "theme_tidepool": {
+    "message": "Băltoacă de maree"
+  },
+  "timeLabel": {
+    "message": "Ora"
+  },
+  "today": {
+    "message": "Azi"
+  },
+  "tomorrow": {
+    "message": "Mâine"
+  },
+  "toolbarReadyOne": {
+    "message": "Hey You: $COUNT$ memento de rezolvat",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toolbarReadyFew": {
+    "message": "Hey You: $COUNT$ mementouri de rezolvat",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toolbarReadyOther": {
+    "message": "Hey You: $COUNT$ de mementouri de rezolvat",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "unreadableError": {
+    "message": "Hey You nu a putut citi unele mementouri. Nu le-a șters."
+  },
+  "viewSource": {
+    "message": "Vezi codul sursă"
+  },
+  "wishBirthday": {
+    "message": "$NAME$ — urează-i „La mulți ani!”",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "yearlyDate": {
+    "message": "$DATE$ · Anual",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  }
+}

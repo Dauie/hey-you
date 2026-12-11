@@ -7,7 +7,12 @@ export const uiLocale = catalog === 'en' && /^en(?:-|$)/i.test(browserLanguage) 
 const numbers = new Intl.NumberFormat(uiLocale);
 const plurals = new Intl.PluralRules(uiLocale);
 export const number = (value) => numbers.format(value);
-export const counted = (key, count) => msg(key + (plurals.select(count) === 'one' ? 'One' : 'Other'), number(count));
+export function counted(key, count) {
+  const category = plurals.select(count);
+  const formatted = number(count);
+  if (category === 'few' && key !== 'notice') return msg(key + 'Few', formatted);
+  return msg(key + (category === 'one' ? 'One' : 'Other'), formatted);
+}
 
 export function localizePage() {
   document.documentElement.lang = uiLocale;
